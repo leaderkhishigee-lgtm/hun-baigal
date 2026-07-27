@@ -1,0 +1,2681 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Орчлон ертөнц — Интерактив хичээл (5-р анги)</title>
+<meta name="description" content="Хүн ба байгаль V. Сүүдэр, өдөр шөнө, улирал, сарны хэлбэр, од ажиглалт. Сурах бичгийн туршилтуудыг онлайн симуляциар хийнэ. Интернэтгүй ажиллана.">
+
+<!-- ===================== Facebook / Social хуваалцах =====================
+     og-orchlon.png зургийг ЭНЭ HTML файлын хажууд байрлуулна.
+     Сайтдаа байршуулсны дараа доорх og:url ба og:image-ийг БҮТЭН хаягаар
+     солих нь хамгийн найдвартай, жишээ нь:
+       <meta property="og:url"   content="https://tsahimsurgalt.mn/hicheel/orchlon.html">
+       <meta property="og:image" content="https://tsahimsurgalt.mn/hicheel/og-orchlon.png">
+     Хуваалцахад хуучин зураг гарч байвал Facebook Sharing Debugger дээр
+     (developers.facebook.com/tools/debug) "Scrape Again" дарна.
+     ====================================================================== -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="mn_MN">
+<meta property="og:site_name" content="Цахим сургалт">
+<meta property="og:url" content="">
+<meta property="og:title" content="Орчлон ертөнц — Интерактив хичээл (5-р анги)">
+<meta property="og:description" content="Сүүдэр, өдөр шөнө, улирал, сарны хэлбэр, од ажиглалт. Сурах бичгийн туршилт бүрийг онлайн симуляцаар: 14 симуляц, 30 асуулт, ажиглалтын дэвтэр. Интернэтгүй ажиллана.">
+<meta property="og:image" content="og-orchlon.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Орчлон ертөнц — интерактив хичээл: нар, сар, дэлхий, оддын зураг">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Орчлон ертөнц — Интерактив хичээл (5-р анги)">
+<meta name="twitter:description" content="Сүүдэр, өдөр шөнө, улирал, сарны хэлбэр, од ажиглалт — 14 интерактив симуляц.">
+<meta name="twitter:image" content="og-orchlon.png">
+<meta name="theme-color" content="#0b1234">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8C%8C%3C/text%3E%3C/svg%3E">
+<style>
+/* ==========================================================================
+   ОРЧЛОН ЕРТӨНЦ — интерактив хичээл
+   Хүн ба байгаль V (5-р анги), Нэгдүгээр бүлэг
+   Бүх зүйл нэг файлд: интернэт шаардлагагүй, офлайн ажиллана.
+   ========================================================================== */
+
+:root{
+  --bg0:#050818; --bg1:#0b1234; --bg2:#131a44;
+  --ink:#e9edff; --soft:#a7b2dd; --dim:#6f7cab;
+  --card:rgba(255,255,255,.055); --card2:rgba(255,255,255,.09);
+  --line:rgba(255,255,255,.14);
+  --sun:#ffc53d; --sun2:#ff8a3d;
+  --moon:#dbe7ff; --earth:#3ea7ff; --violet:#a78bfa; --pink:#f472b6;
+  --ok:#34d399; --no:#fb7185; --star:#ffd166;
+  --r:20px; --fs:1;
+  --sh:0 14px 34px -14px rgba(0,0,0,.75);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+
+body{
+  font-family:'Segoe UI','Noto Sans',system-ui,-apple-system,Arial,sans-serif;
+  color:var(--ink);
+  font-size:calc(16px * var(--fs));
+  line-height:1.5;
+  min-height:100vh;
+  background:
+    radial-gradient(1200px 700px at 12% -8%, #2a1a5e 0%, transparent 60%),
+    radial-gradient(900px 600px at 88% 6%, #123a6b 0%, transparent 55%),
+    linear-gradient(170deg,var(--bg1) 0%, var(--bg0) 55%, #070d24 100%);
+  background-attachment:fixed;
+}
+/* оддын дэвсгэр */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+  background-image:
+    radial-gradient(1.4px 1.4px at 20% 30%, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 70% 12%, #cfe3ff, transparent),
+    radial-gradient(1.6px 1.6px at 42% 68%, #fff, transparent),
+    radial-gradient(1.1px 1.1px at 86% 46%, #ffe9b5, transparent),
+    radial-gradient(1.3px 1.3px at 8% 78%, #fff, transparent),
+    radial-gradient(1px 1px at 58% 88%, #cfe3ff, transparent),
+    radial-gradient(1.5px 1.5px at 92% 82%, #fff, transparent),
+    radial-gradient(1px 1px at 32% 8%, #fff, transparent);
+  background-size:100% 100%;
+  animation:tw 5s ease-in-out infinite alternate;
+}
+@keyframes tw{from{opacity:.35}to{opacity:.75}}
+
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+h2,h3,h4{line-height:1.25;letter-spacing:-.01em}
+
+/* ---------------- Толгой хэсэг ---------------- */
+header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(7,11,30,.82);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.hd{max-width:1180px;margin:0 auto;padding:8px 12px;display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
+.logo .em{font-size:1.75em;line-height:1;filter:drop-shadow(0 0 10px rgba(255,197,61,.55))}
+.logo h1{font-size:1.15em;font-weight:800;white-space:nowrap}
+.logo p{font-size:.7em;color:var(--soft);font-weight:600;white-space:nowrap}
+.tool{
+  width:40px;height:40px;border-radius:13px;background:var(--card);
+  display:flex;align-items:center;justify-content:center;font-size:1.05em;
+  border:1px solid var(--line);transition:.15s;flex:none;
+}
+.tool:hover{background:var(--card2);transform:translateY(-2px)}
+.tool.on{background:rgba(167,139,250,.28);border-color:var(--violet)}
+.score{
+  display:flex;align-items:center;gap:6px;background:rgba(255,209,102,.14);
+  border:1px solid rgba(255,209,102,.45);color:var(--star);
+  padding:6px 12px;border-radius:13px;font-weight:800;flex:none;
+}
+@media(max-width:600px){
+  .hd{gap:5px;padding:7px 9px}
+  .logo{min-width:0;overflow:hidden}
+  .logo .em{font-size:1.35em}
+  .logo h1{font-size:.95em;overflow:hidden;text-overflow:ellipsis}
+  .logo p{display:none}
+  .tool.fs{display:none}
+  .tool{width:34px;height:34px;border-radius:11px;font-size:.95em}
+  .score{padding:5px 9px}
+  .cvtip{display:none}
+  .card{padding:13px}
+}
+nav{
+  max-width:1180px;margin:0 auto;padding:0 8px 8px;
+  display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+}
+nav::-webkit-scrollbar{display:none}
+nav button{
+  flex:none;padding:8px 14px;border-radius:12px;font-weight:700;font-size:.9em;
+  background:var(--card);border:1px solid var(--line);color:var(--soft);white-space:nowrap;transition:.15s;
+}
+nav button:hover{background:var(--card2);color:var(--ink)}
+nav button.on{background:linear-gradient(135deg,var(--violet),#6366f1);color:#fff;border-color:transparent;box-shadow:0 6px 18px -8px var(--violet)}
+
+/* ---------------- Үндсэн хэсэг ---------------- */
+main{max-width:1180px;margin:0 auto;padding:16px 12px 90px;position:relative;z-index:1}
+main>section{display:none;animation:fade .35s}
+main>section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px;margin-bottom:16px;box-shadow:var(--sh);
+}
+.card>h3{font-size:1.16em;font-weight:800;margin-bottom:8px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.card p{color:var(--soft);margin-bottom:9px}
+.card p b,.card li b{color:var(--ink)}
+.card ul,.card ol{margin:0 0 10px 20px;color:var(--soft)}
+.card li{margin-bottom:5px}
+.tag{font-size:.66em;padding:3px 9px;border-radius:999px;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+.tag.exp{background:rgba(52,211,153,.18);color:var(--ok);border:1px solid rgba(52,211,153,.4)}
+.tag.sim{background:rgba(62,167,255,.18);color:var(--earth);border:1px solid rgba(62,167,255,.4)}
+.tag.book{background:rgba(255,197,61,.16);color:var(--sun);border:1px solid rgba(255,197,61,.4)}
+
+.hero{
+  border-radius:var(--r);padding:20px;margin-bottom:16px;position:relative;overflow:hidden;
+  background:linear-gradient(120deg,rgba(167,139,250,.28),rgba(62,167,255,.18));
+  border:1px solid var(--line);
+}
+.hero h2{font-size:1.5em;font-weight:900;margin-bottom:6px}
+.hero p{color:#dbe3ff;max-width:62ch}
+.hero .big{position:absolute;right:-6px;top:-14px;font-size:6em;opacity:.22;pointer-events:none}
+
+.grid{display:grid;gap:14px}
+@media(min-width:860px){ .g2{grid-template-columns:1fr 1fr} .g3{grid-template-columns:repeat(3,1fr)} }
+
+/* ---------------- Симуляци ---------------- */
+.cv{
+  position:relative;width:100%;border-radius:16px;overflow:hidden;
+  background:#060a1c;border:1px solid var(--line);
+}
+.cv canvas{display:block;width:100%;height:100%;touch-action:none}
+.cv.r16{aspect-ratio:16/10}
+.cv.r43{aspect-ratio:4/3}
+.cv.r11{aspect-ratio:1/1}
+@media(max-width:600px){ .cv.r16{aspect-ratio:4/3} }
+.cvtip{
+  position:absolute;left:10px;top:10px;background:rgba(5,8,24,.7);border:1px solid var(--line);
+  padding:5px 10px;border-radius:10px;font-size:.72em;color:var(--soft);pointer-events:none;
+}
+
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.btn{
+  padding:9px 15px;border-radius:12px;font-weight:700;font-size:.9em;
+  background:var(--card2);border:1px solid var(--line);transition:.15s;
+}
+.btn:hover{background:rgba(255,255,255,.16);transform:translateY(-1px)}
+.btn.on{background:linear-gradient(135deg,var(--earth),#2563eb);border-color:transparent;color:#fff}
+.btn.sun{background:linear-gradient(135deg,var(--sun),var(--sun2));color:#3a2a00;border-color:transparent}
+.btn.go{background:linear-gradient(135deg,var(--ok),#059669);color:#04231a;border-color:transparent}
+.btn.vi{background:linear-gradient(135deg,var(--violet),#7c3aed);color:#fff;border-color:transparent}
+.btn.sm{padding:6px 11px;font-size:.82em;border-radius:10px}
+
+.sld{display:flex;align-items:center;gap:10px;flex:1 1 240px;min-width:200px}
+.sld label{font-size:.8em;color:var(--soft);font-weight:700;white-space:nowrap}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;flex:1;height:8px;border-radius:99px;
+  background:linear-gradient(90deg,var(--violet),var(--earth));outline:none;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;
+  border:3px solid var(--violet);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.5);
+}
+input[type=range]::-moz-range-thumb{
+  width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--violet);cursor:pointer;
+}
+
+.rd{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.rd div{
+  flex:1 1 130px;background:rgba(255,255,255,.05);border:1px solid var(--line);
+  border-radius:12px;padding:8px 11px;
+}
+.rd span{display:block;font-size:.68em;color:var(--dim);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.rd b{font-size:1.12em;color:var(--ink)}
+.rd b.hl{color:var(--sun)}
+
+/* ---------------- Мэдээллийн хайрцгууд ---------------- */
+.note,.concl,.warn,.quote{border-radius:14px;padding:12px 14px;margin:10px 0;font-size:.94em}
+.note{background:rgba(62,167,255,.1);border:1px solid rgba(62,167,255,.35)}
+.concl{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.4)}
+.warn{background:rgba(251,113,133,.1);border:1px solid rgba(251,113,133,.4)}
+.quote{background:rgba(255,197,61,.08);border:1px solid rgba(255,197,61,.32)}
+.note>b:first-child,.concl>b:first-child,.warn>b:first-child,.quote>b:first-child{display:block;margin-bottom:4px}
+.concl>b:first-child{color:var(--ok)} .warn>b:first-child{color:var(--no)}
+.note>b:first-child{color:var(--earth)} .quote>b:first-child{color:var(--sun)}
+.note p b,.concl p b,.warn p b,.quote p b{color:#fff}
+.note p,.concl p,.warn p,.quote p{color:#cfd8f7;margin:0}
+.steps{counter-reset:s;list-style:none;margin-left:0}
+.steps li{counter-increment:s;position:relative;padding-left:34px;margin-bottom:8px;color:var(--soft)}
+.steps li::before{
+  content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:8px;
+  background:var(--card2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+  font-size:.78em;font-weight:800;color:var(--ink);
+}
+
+/* ---------------- Асуулт ---------------- */
+.q{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.q .qt{font-weight:700;margin-bottom:10px;color:var(--ink)}
+.q .qt .num{color:var(--violet);font-weight:900;margin-right:6px}
+.opts{display:grid;gap:8px}
+@media(min-width:700px){ .opts.two{grid-template-columns:1fr 1fr} }
+.opts button{
+  text-align:left;padding:11px 14px;border-radius:12px;background:var(--card2);
+  border:1px solid var(--line);font-weight:600;transition:.15s;display:flex;gap:9px;align-items:center;
+}
+.opts button:hover:not(:disabled){background:rgba(255,255,255,.15);transform:translateX(3px)}
+.opts button:disabled{cursor:default;opacity:.75}
+.opts button.ok{background:rgba(52,211,153,.2);border-color:var(--ok);opacity:1}
+.opts button.no{background:rgba(251,113,133,.18);border-color:var(--no);opacity:1}
+.why{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(167,139,250,.12);
+  border:1px solid rgba(167,139,250,.35);font-size:.9em;color:#dcd8ff}
+.why b{color:var(--violet)}
+
+/* ---------------- Хүснэгт ---------------- */
+.tblw{overflow-x:auto;margin:10px 0;border-radius:12px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:.88em;min-width:420px}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:rgba(255,255,255,.07);font-weight:800;font-size:.9em;color:var(--soft);white-space:nowrap}
+td{color:var(--soft)}
+tr:last-child td{border-bottom:none}
+td.mono{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:700}
+.empty{padding:16px;text-align:center;color:var(--dim);font-size:.9em}
+
+/* Ажиглалтын дэвтрийн зургууд */
+.shots{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.shot{width:120px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:7px;text-align:center}
+.shot img{width:100%;border-radius:8px;display:block;background:#040714}
+.shot span{display:block;font-size:.7em;color:var(--soft);margin-top:5px;font-weight:700}
+
+/* Дэвсгэр туслахууд */
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
+  background:var(--card2);border:1px solid var(--line);font-size:.8em;font-weight:700;margin:0 6px 6px 0}
+.prog{height:9px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:8px 0}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--earth));width:0;transition:.4s}
+
+/* Toast + confetti */
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);z-index:200;
+  background:rgba(10,15,38,.95);border:1px solid var(--line);padding:11px 20px;border-radius:14px;
+  font-weight:700;box-shadow:var(--sh);transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{transform:translate(-50%,0)}
+#toast.good{border-color:var(--ok);color:#c9ffe9}
+#toast.bad{border-color:var(--no);color:#ffd7de}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:190;overflow:hidden}
+.cfi{position:absolute;width:10px;height:16px;border-radius:2px;animation:fall 1.6s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:0}}
+
+/* «Ийм хичээл хийж сурах» холбоос */
+.cta{
+  display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#fff;
+  padding:12px 22px;border-radius:14px;font-weight:800;font-size:calc(15px * var(--fs));
+  background:linear-gradient(135deg,var(--violet),#4f46e5);
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 10px 26px -12px var(--violet);transition:.18s;
+}
+.cta:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px var(--violet)}
+.cta .ic{font-size:1.35em;line-height:1}
+.cta small{display:block;font-weight:600;font-size:.72em;opacity:.85;letter-spacing:.01em}
+.cta-wrap{text-align:center;margin:14px 0 6px}
+
+footer{max-width:1180px;margin:0 auto;padding:0 12px 40px;color:var(--dim);font-size:.8em;text-align:center;position:relative;z-index:1}
+
+/* Хэвлэх */
+@media print{
+  body{background:#fff;color:#111}
+  header,nav,footer,.noprint{display:none!important}
+  main>section{display:none!important}
+  main>section.on{display:block!important}
+  .card{border:1px solid #ccc;box-shadow:none;background:#fff;break-inside:avoid}
+  .card p,td,.rd span{color:#333}
+  .hero{background:#eee;color:#111}
+}
+</style>
+</head>
+<body>
+
+<div id="toast"></div>
+<div id="conf"></div>
+
+<header>
+  <div class="hd">
+    <div class="logo">
+      <div class="em">🌌</div>
+      <div>
+        <h1>Орчлон ертөнц</h1>
+        <p>Хүн ба байгаль • 5-р анги • Нэгдүгээр бүлэг</p>
+      </div>
+    </div>
+    <div class="score">⭐ <span id="stars">0</span></div>
+    <button class="tool" onclick="bumpFont()" title="Үсгийн хэмжээ">🔠</button>
+    <button class="tool" id="btn-snd" onclick="toggleSound()" title="Дуу">🔊</button>
+    <button class="tool fs" onclick="toggleFS()" title="Дэлгэц дүүрэн">⛶</button>
+    <button class="tool" onclick="resetAll()" title="Шинээр эхлэх">🔄</button>
+  </div>
+  <nav id="nav"></nav>
+</header>
+
+<main id="app">
+<!-- ================= ЭХЛЭЛ ================= -->
+<section data-tab="home">
+  <div class="hero">
+    <div class="big">🔭</div>
+    <h2>Орчлон ертөнцийн тухай судалцгаая</h2>
+    <p>Сүүдэр яагаад үүсдэг вэ? Өдөр шөнө яагаад солигддог вэ? Улирал яагаад солигддог вэ? Сар яагаад өөр өөр хэлбэртэй харагддаг вэ? Одыг яаж ажиглах вэ? — Энэ бүх асуултын хариуг <b>өөрөө туршиж</b> олно.</p>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Энэ хичээлээр юу сурах вэ?</h3>
+    <div class="grid g2">
+      <div>
+        <ul>
+          <li><b>Сүүдэр</b> яагаад үүсдэг, яагаад урт богино болдгийг тайлбарлана.</li>
+          <li>Биеийн сүүдрээр <b>нарны байрлалыг</b> тодорхойлно.</li>
+          <li>Дэлхий <b>тэнхлэгээ эргэснээр</b> өдөр шөнө солигддогийг ойлгоно.</li>
+        </ul>
+      </div>
+      <div>
+        <ul>
+          <li>Дэлхийн тэнхлэгийн <b>налуу</b> улирлыг үүсгэдгийг нээнэ.</li>
+          <li><b>Сарны мөчлөг</b>-ийг ажиглаж, хэлбэрийн өөрчлөлтийг тайлбарлана.</li>
+          <li><b>Долоон бурхан</b> одоор Алтан гадсыг олж, зүг чигээ мэдэж авна.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="prog"><i id="allprog"></i></div>
+    <p style="font-size:.85em">Хариулсан асуулт: <b id="allprogn">0 / 0</b> • Цуглуулсан од: <b id="stars2">0</b>⭐</p>
+  </div>
+
+  <div class="card">
+    <h3>🧭 Хичээлийг хэрхэн үзэх вэ?</h3>
+    <div class="grid g3">
+      <div class="note"><b>1. Таамагла</b><p>Симуляц ажиллуулахаасаа өмнө "юу болох бол?" гэж бодож, таамаглалаа сонго.</p></div>
+      <div class="note"><b>2. Турш</b><p>Гулсуур, товчлууруудыг өөрөө хөдөлгө. Сурах бичгийн туршилт бүр энд симуляц болсон.</p></div>
+      <div class="note"><b>3. Тэмдэглэ</b><p>«📓 Тэмдэглэх» товч дарж ажиглалтаа Ажиглалтын дэвтэрт хадгал, дараа нь хэвлэ.</p></div>
+    </div>
+    <div class="warn"><b>⚠ Анхааруулга (бодит ажиглалт хийхэд)</b><p>Нар руу шууд битгий хараарай — <b>нарны шил</b> зүү. Шөнийн ажиглалтыг <b>дулаан хувцастай, том хүнтэй хамт</b> хий.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>❓ Эхлэхээсээ өмнө: чи юу гэж бодож байна?</h3>
+    <p>Эдгээр нь олон хүн андуурдаг асуултууд. Одоо хариулаад, хичээлийн төгсгөлд эргэж шалгаарай.</p>
+
+    <div class="q" data-q="pre1" data-a="1">
+      <p class="qt"><span class="num">1.</span> Өдөр шөнө яагаад солигддог вэ?</p>
+      <div class="opts two">
+        <button>☀️ Нар дэлхийг тойрч эргэдэг учраас</button>
+        <button>🌍 Дэлхий өөрийн тэнхлэгээ эргэдэг учраас</button>
+        <button>☁️ Нарыг үүл халхалдаг учраас</button>
+        <button>🌙 Сар нарыг далдалдаг учраас</button>
+      </div>
+      <div class="why" hidden><b>Тайлбар:</b> Дэлхий 24 цагт тэнхлэгээ нэг бүтэн эргэдэг. Нарны гэрэл тусаж буй тал нь өдөр, сүүдэрлэсэн тал нь шөнө болно.</div>
+    </div>
+
+    <div class="q" data-q="pre2" data-a="2">
+      <p class="qt"><span class="num">2.</span> Зун яагаад халуун байдаг вэ?</p>
+      <div class="opts two">
+        <button>🔥 Дэлхий нартай ойрхон болдог учраас</button>
+        <button>💨 Салхи багасдаг учраас</button>
+        <button>📐 Нарны туяа налуу биш, эгц тусдаг учраас</button>
+        <button>🌫 Агаар цэвэрхэн болдог учраас</button>
+      </div>
+      <div class="why" hidden><b>Тайлбар:</b> Дэлхий 1-р сард нартай ХАМГИЙН ойрхон байдаг ч бидэнд өвөл байдаг! Учир нь улирлыг зай биш, <b>тэнхлэгийн налуу</b> буюу туяа тусах өнцөг шийддэг. «Улирал» хэсгээс өөрөө шалгана.</div>
+    </div>
+
+    <div class="q" data-q="pre3" data-a="0">
+      <p class="qt"><span class="num">3.</span> Сар яагаад гэрэлтэж харагддаг вэ?</p>
+      <div class="opts two">
+        <button>🔆 Нарны гэрлийг тусгаж (ойлгож) байдаг</button>
+        <button>🔥 Дотроо шатаж, өөрөө гэрэл гаргадаг</button>
+        <button>❄️ Мөсөн бүрхүүл нь гялалздаг</button>
+        <button>💡 Дэлхийн гэрэл сар руу очдог</button>
+      </div>
+      <div class="why" hidden><b>Тайлбар:</b> Сар өөрөө гэрэл гаргадаггүй. «Бөмбөг ба гар чийдэн» туршилтыг Сарны хэсгээс хийж баталгаажуулаарай.</div>
+    </div>
+
+    <div class="ctl"><button class="btn vi" onclick="setTab('shadow')">Эхлэх → 🌞 Сүүдэр</button></div>
+  </div>
+
+  <div class="card noprint" style="border:1px solid rgba(167,139,250,.45);background:linear-gradient(135deg,rgba(167,139,250,.16),rgba(62,167,255,.10))">
+    <h3>🎓 Багш нартаа</h3>
+    <p>Энэ хичээлийг хиймэл оюун ухаанаар бүтээсэн. Та ч бас өөрийн сэдвээр ийм интерактив хичээл хийж сурч болно.</p>
+    <div class="cta-wrap">
+      <a class="cta" href="https://tsahimsurgalt.mn/ai-event2.php" target="_blank" rel="noopener">
+        <span class="ic">🚀</span>
+        <span>Ийм хичээл хийж сурах<small>tsahimsurgalt.mn · хиймэл оюуны онлайн сургалт</small></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= СҮҮДЭР ================= -->
+<section data-tab="shadow">
+  <div class="hero">
+    <div class="big">🌞</div>
+    <h2>Сүүдэр яагаад үүсдэг вэ?</h2>
+    <p>Хугацаа өнгөрөхөд биеийн сүүдэр яагаад өөрчлөгдөөд байна вэ? Гэрэл, бие, сүүдэр гурвын харилцан байрлалыг өөрөө хөдөлгөж үзье.</p>
+  </div>
+
+  <!-- 1. Гэрэл шулуун тарна -->
+  <div class="card">
+    <h3><span class="tag sim">Симуляц 1</span> Гэрэл шулуунаар тардаг</h3>
+    <p>Гар чийдэнгээс гарсан гэрэл <b>шулуун замаар</b> тархана. Замд нь гэрэл нэвтрүүлдэггүй бие тохиолдвол цаана нь гэрэл хүрэхгүй — тэр л <b>сүүдэр</b> юм.</p>
+    <div class="cv r16" id="cv-ray"></div>
+    <div class="ctl">
+      <button class="btn on" id="mat-0" onclick="RAY.mat(0)">📕 Ном (нэвтрүүлэхгүй)</button>
+      <button class="btn" id="mat-1" onclick="RAY.mat(1)">📄 Тос цаас (хагас)</button>
+      <button class="btn" id="mat-2" onclick="RAY.mat(2)">🔷 Тунгалаг шил</button>
+    </div>
+    <div class="ctl">
+      <div class="sld"><label>Чийдэн ↔ бие</label><input type="range" id="ray-d" min="8" max="60" value="30" oninput="RAY.set()"></div>
+      <div class="sld"><label>Биеийн өндөр</label><input type="range" id="ray-h" min="20" max="90" value="55" oninput="RAY.set()"></div>
+    </div>
+    <div class="rd">
+      <div><span>Сүүдрийн өндөр</span><b id="ray-r1" class="hl">—</b></div>
+      <div><span>Сүүдрийн гүнзгий</span><b id="ray-r2">—</b></div>
+      <div><span>Дүгнэлт</span><b id="ray-r3" style="font-size:.85em">—</b></div>
+    </div>
+    <div class="note"><b>Ажигла:</b><p>Чийдэнг биед ойртуулахад сүүдэр <b>томроод</b> байна уу? Яагаад? — Гэрлийн туяа биеийн ирмэгээр зөрж өнгөрөхдөө улам их тарж байгаа учраас.</p></div>
+
+    <div class="q" data-q="sh1" data-a="1">
+      <p class="qt">Сүүдэр үүсэхэд <b>заавал</b> байх ёстой гурван зүйл юу вэ?</p>
+      <div class="opts">
+        <button>Гэрэл, ус, хана</button>
+        <button>Гэрлийн эх үүсвэр, гэрэл нэвтрүүлдэггүй бие, сүүдэр тусах гадаргуу</button>
+        <button>Нар, үүл, салхи</button>
+      </div>
+      <div class="why" hidden><b>Тайлбар:</b> Эдгээрийн аль нэг нь дутвал сүүдэр үүсэхгүй. Тунгалаг шил гэрлийг нэвтрүүлдэг тул тод сүүдэр үүсгэхгүй.</div>
+    </div>
+  </div>
+
+  <!-- 2. Наран цаг -->
+  <div class="card">
+    <h3><span class="tag book">Сурах бичгийн туршилт 1</span> Биеийн сүүдрээр нарны байрлалыг тодорхойлцгооё</h3>
+    <p><b>Хэрэглэгдэх зүйлс:</b> элс, саваа, цаг, хоосон сав. <b>Энд:</b> саваагаа тавьчихсан, зөвхөн цагийг гүйлгэхэд л хангалттай.</p>
+    <ol class="steps">
+      <li>Цагийн гулсуурыг гүйлгэж нар хэрхэн шилжихийг ажигла.</li>
+      <li><b>2 цагийн зайтай</b> ажиглалт хийж «📓 Тэмдэглэх» товчийг дар (6 удаа).</li>
+      <li>Сүүдрийн урт, чиглэл хэрхэн өөрчлөгдөж байгааг хүснэгтээс хар.</li>
+    </ol>
+    <div class="cv r16" id="cv-sun"><div class="cvtip">Өмнөд зүг рүү харж байна · зүүн ⟵ ⟶ баруун</div></div>
+    <div class="ctl">
+      <button class="btn sun" id="sun-play" onclick="SUN.play()">▶ Өдрийг гүйлгэх</button>
+      <div class="sld"><label>Цаг: <b id="sun-t">08:00</b></label><input type="range" id="sun-h" min="3" max="21" step="0.1" value="8" oninput="SUN.set()"></div>
+    </div>
+    <div class="ctl">
+      <span class="pill">Улирал:</span>
+      <button class="btn" id="ssn-0" onclick="SUN.season(0)">🌱 Хавар (3/22)</button>
+      <button class="btn on" id="ssn-1" onclick="SUN.season(1)">☀️ Зун (6/22)</button>
+      <button class="btn" id="ssn-2" onclick="SUN.season(2)">🍂 Намар (9/22)</button>
+      <button class="btn" id="ssn-3" onclick="SUN.season(3)">❄️ Өвөл (12/22)</button>
+      <button class="btn go" onclick="SUN.mark()">📓 Тэмдэглэх</button>
+    </div>
+    <div class="rd">
+      <div><span>Нарны өндөр</span><b id="sun-alt" class="hl">—</b></div>
+      <div><span>Нарны зүг</span><b id="sun-az">—</b></div>
+      <div><span>Сүүдрийн урт</span><b id="sun-len">—</b></div>
+      <div><span>Сүүдрийн чиг</span><b id="sun-dir">—</b></div>
+      <div><span>Нар мандах</span><b id="sun-rise">—</b></div>
+      <div><span>Нар жаргах</span><b id="sun-set">—</b></div>
+    </div>
+    <div class="tblw">
+      <table id="sun-tbl">
+        <thead><tr><th>№</th><th>Цаг</th><th>Нарны өндөр</th><th>Сүүдрийн урт (м)</th><th>Сүүдрийн чиг</th></tr></thead>
+        <tbody><tr><td colspan="5" class="empty">Ажиглалт хийгээгүй байна. «📓 Тэмдэглэх» товчийг дар.</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="q" data-q="sh2" data-a="2">
+      <p class="qt">Хэзээ хамгийн <b>богино</b> сүүдэр үүсэв? (Ажиглалтаа хараарай)</p>
+      <div class="opts two">
+        <button>🌅 Өглөө 06 цагт</button>
+        <button>🌇 Орой 18 цагт</button>
+        <button>🕛 Үд дунд буюу 12 цагийн орчим</button>
+        <button>🌃 Шөнө дунд</button>
+      </div>
+      <div class="why" hidden><b>Тайлбар:</b> Үд дунд нар хамгийн өндөрт гардаг тул сүүдэр хамгийн богино. Нар доогуур байх тусам сүүдэр урт болно.</div>
+    </div>
+    <div class="q" data-q="sh3" data-a="0">
+      <p class="qt">Өглөө сүүдэр аль зүг рүү сунадаг вэ?</p>
+      <div class="opts two">
+        <button>➡️ Баруун тийш (нарны эсрэг тал)</button>
+        <button>⬅️ Зүүн тийш (нар байгаа тал)</button>
+        <button>⬆️ Яг хойд тийш</button>
+        <button>⬇️ Яг өмнөд тийш</button>
+      </div>
+      <div class="why" hidden><b>Тайлбар:</b> Нар зүүн зүгээс мандана. Сүүдэр үргэлж <b>нарны эсрэг</b> чиглэлд тусах тул өглөө баруун тийш сунана. Оройдоо эсрэгээр нь зүүн тийш.</div>
+    </div>
+  </div>
+
+  <!-- 3. Гурван байрлалын чийдэн -->
+  <div class="card">
+    <h3><span class="tag book">Сурах бичгийн туршилт 2</span> Гар чийдэн, саваа: сүүдэр хаана үүсэх вэ?</h3>
+    <p><b>1-р байрлалд</b> чийдэнг асаахад савааны сүүдэр хаана үүсэхийг ажигла. Дараа нь <b>2 ба 3-р байрлалд</b> сүүдэр хаана үүсэхийг <b>таамагла</b>, дараа нь шалга!</p>
+    <div class="warn"><b>Анхаарах</b><p>Чийдэнг гурван байрлалаас тусгах түвшин ба зай ижил байна.</p></div>
+    <div class="cv r16" id="cv-lamp"></div>
+    <div class="ctl">
+      <button class="btn on" id="lp-1" onclick="LAMP.pos(1)">1️⃣ Зүүн талаас</button>
+      <button class="btn" id="lp-2" onclick="LAMP.pos(2)">2️⃣ Дээрээс</button>
+      <button class="btn" id="lp-3" onclick="LAMP.pos(3)">3️⃣ Баруун талаас</button>
+      <button class="btn sun" id="lp-sw" onclick="LAMP.toggle()">💡 Чийдэнг асаах</button>
+    </div>
+    <p style="font-size:.9em;margin-top:8px">👉 <b id="lamp-msg">Байрлал сонгоод, эхлээд таамагла: сүүдэр хаашаа унах вэ?</b></p>
+    <div class="ctl" id="lamp-guess">
+      <button class="btn" onclick="LAMP.guess('left')">⬅️ Зүүн тийш</button>
+      <button class="btn" onclick="LAMP.guess('down')">⬇️ Богино, доогуур</button>
+      <button class="btn" onclick="LAMP.guess('right')">➡️ Баруун тийш</button>
+    </div>
+    <div class="concl"><b>✅ Дүгнэлт</b><p>Нарны (гэрлийн) байрлал өөрчлөгдөхөд сүүдэр бас өөрчлөгддөг. Сүүдэр нь гэрлийн эх үүсвэрийн <b>эсрэг</b> чиглэлд шилждэг. Гэрэл өндөрт байх тусам сүүдэр богино, доогуур байх тусам сүүдэр урт болно. Тиймээс биеийн сүүдрээр нарны байрлалыг тодорхойлж болно.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>🏛 Нэмэлт мэдээлэл: Наран цаг</h3>
+    <p>Эрт үеийн хүмүүс яг ийм зарчмаар <b>наран цаг</b> хийж хэрэглэдэг байсан. Саваа босгоод, сүүдрийн үзүүр очих газруудад тэмдэг тавьж, цагийг уншдаг. Чи ч бас өөрийн наран цагийг хашаандаа хийж чадна!</p>
+    <div class="note"><b>Гэрийн даалгавар</b><p>Саванд элс хийж саваа босго. Өглөө, үд, орой — 3 удаа сүүдрийн үзүүрийг шохойгоор тэмдэглэ. Дараагийн өдөр нь ижил цагт шалгаж үз: тэмдэг тааралдаж байна уу?</p></div>
+  </div>
+</section>
+
+<!-- ================= ӨДӨР ШӨНӨ ================= -->
+<section data-tab="daynight">
+  <div class="hero">
+    <div class="big">🌍</div>
+    <h2>Өдөр шөнө яагаад солигддог вэ?</h2>
+    <p>Нар мандаж, жаргаад байгаа юм шиг харагддаг. Гэтэл үнэндээ хөдөлж байгаа нь <b>бид өөрсдөө</b> — дэлхий тэнхлэгээ эргэж байна. Хойд туйлын дээрээс харцгаая!</p>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag book">Сурах бичгийн туршилт 3</span> Глобус ба гар чийдэн</h3>
+    <p><b>Бодит туршилт:</b> глобус (эсвэл бөмбөг) дээр Монголоо тэмдэглээд, харанхуй өрөөнд гар чийдэнгээр гэрэлтүүлж, глобусаа аажим эргүүлнэ. <b>Энд:</b> ижил зүйлийг дэлгэц дээр хийнэ.</p>
+    <div class="grid g2">
+      <div>
+        <div class="cv r11" id="cv-globe"><div class="cvtip">Хойд туйлын дээрээс харав · чирж эргүүлж болно</div></div>
+      </div>
+      <div>
+        <div class="cv r11" id="cv-sky2"><div class="cvtip">Улаанбаатараас тэнгэр өөд харав</div></div>
+      </div>
+    </div>
+    <div class="ctl">
+      <button class="btn go" id="dn-play" onclick="DN.play()">▶ Дэлхийг эргүүлэх</button>
+      <div class="sld"><label>Цаг: <b id="dn-t">09:00</b></label><input type="range" id="dn-h" min="0" max="24" step="0.05" value="9" oninput="DN.set()"></div>
+    </div>
+    <div class="ctl">
+      <button class="btn sun on" id="dn-lamp" onclick="DN.lamp()">☀️ Нар (чийдэн) асаалттай</button>
+      <button class="btn" id="dn-city" onclick="DN.cities()">🏙 Лондонтой харьцуулах</button>
+      <button class="btn go" onclick="DN.mark()">📓 Тэмдэглэх</button>
+    </div>
+    <div class="rd">
+      <div><span>Улаанбаатарт</span><b id="dn-ub" class="hl">—</b></div>
+      <div><span>Одоо байгаа үе</span><b id="dn-part">—</b></div>
+      <div><span>Эргэлтийн өнцөг</span><b id="dn-ang">—</b></div>
+      <div><span>Лондонд</span><b id="dn-lon">—</b></div>
+    </div>
+    <div class="note"><b>Ажигла</b><p>Гэрэл тусаж буй тал нь <b>өдөр</b>, сүүдэрт орсон тал нь <b>шөнө</b>. Гэрэл, сүүдрийн заагт <b>үүрийн гэгээ</b> (нар мандах тал) ба <b>үдшийн бүрий</b> (нар жаргах тал) болно.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>🔁 Дэлхий яаж эргэдэг вэ?</h3>
+    <div class="grid g2">
+      <div>
+        <ul>
+          <li>Дэлхий өөрийн <b>тэнхлэгийг</b> тойрон эргэдэг. Тэнхлэг гэдэг нь хойд, өмнөд туйлыг холбосон <b>төсөөллийн шулуун</b>.</li>
+          <li>Нэг бүтэн эргэхэд <b>24 цаг</b> зарцуулагдана. Үүнийг бид <b>нэг хоног</b> гэнэ.</li>
+          <li>Дэлхий баруунаас зүүн тийш эргэдэг тул нар бидэнд <b>зүүнээс мандаж, баруун тийш</b> жаргаж байгаа мэт харагдана.</li>
+          <li>1 цагт дэлхий <b>15°</b> эргэнэ (360° ÷ 24 ц).</li>
+        </ul>
+      </div>
+      <div>
+        <div class="quote"><b>💡 Сонирхолтой</b><p>Экватор дээрх хүн эргэлтийн улмаас цагт бараг <b>1670 км</b> хурдтай "аялж" байдаг ч бид үүнийг мэдэрдэггүй. Учир нь агаар, бид, бүх зүйл хамтдаа эргэж байгаа юм.</p></div>
+        <div class="warn"><b>⚠ Түгээмэл алдаа</b><p>«Шөнө болоход нар унтардаг / алга болдог» гэж боддог. Үнэндээ нар үргэлж гэрэлтэж байгаа — зүгээр л манай тал дэлхийн сүүдэр талд орсон байдаг.</p></div>
+      </div>
+    </div>
+
+    <div class="q" data-q="dn1" data-a="2">
+      <p class="qt"><span class="num">1.</span> Улаанбаатарт үд дунд байхад дэлхийн эсрэг талд юу болж байна вэ?</p>
+      <div class="opts two">
+        <button>☀️ Мөн үд дунд</button>
+        <button>🌅 Нар мандаж байна</button>
+        <button>🌃 Шөнө дунд</button>
+        <button>🌇 Нар жаргаж байна</button>
+      </div>
+      <div class="why" hidden><b>Тайлбар:</b> Эсрэг тал нь нарнаас хамгийн хол харсан байх тул шөнө дунд болно. Симуляц дээр «🏙 Лондонтой харьцуулах» товчийг дарж шалгаарай.</div>
+    </div>
+    <div class="q" data-q="dn2" data-a="1">
+      <p class="qt"><span class="num">2.</span> Хэрэв дэлхий эргэхээ болих юм бол юу болох вэ?</p>
+      <div class="opts two">
+        <button>Юу ч өөрчлөгдөхгүй</button>
+        <button>Нэг талд нь мөнхийн өдөр, нөгөө талд нь мөнхийн шөнө болно</button>
+        <button>Хаа сайгүй мөнхийн шөнө болно</button>
+        <button>Нар унтарна</button>
+      </div>
+      <div class="why" hidden><b>Тайлбар:</b> Симуляц дээр «⏸» дарж дэлхийг зогсоо. Нарны гэрэл тусаж буй тал өдөр хэвээр, нөгөө тал нь шөнө хэвээр үлдэнэ.</div>
+    </div>
+    <div class="q" data-q="dn3" data-a="0">
+      <p class="qt"><span class="num">3.</span> Нэг хоног гэж юу вэ?</p>
+      <div class="opts two">
+        <button>Дэлхий тэнхлэгээ нэг бүтэн эргэх хугацаа (24 цаг)</button>
+        <button>Дэлхий нарыг нэг тойрох хугацаа</button>
+        <button>Сар дэлхийг нэг тойрох хугацаа</button>
+        <button>Нар мандаад дараагийн удаа мандах хүртэлх 12 цаг</button>
+      </div>
+      <div class="why" hidden><b>Тайлбар:</b> Дэлхий нарыг нэг тойрвол 1 жил, сар дэлхийг нэг тойрвол ойролцоогоор 27.3 хоног болно.</div>
+    </div>
+    <div class="concl"><b>✅ Дүгнэлт</b><p>Дэлхий тэнхлэгээ тойрон эргэхэд нарны гэрэл тусаж буй хэсэгт <b>өдөр</b>, сүүдэрт орсон хэсэгт <b>шөнө</b> болно. Нэг талд нь үүрийн гэгээ, эсрэг талд нь үдшийн бүрий болж байдаг. Дэлхий 24 цагт тэнхлэгээ нэг бүтэн эргэх ба түүнийг <b>нэг хоног</b> гэж нэрлэдэг.</p></div>
+  </div>
+</section>
+
+<!-- ================= УЛИРАЛ ================= -->
+<section data-tab="season">
+  <div class="hero">
+    <div class="big">🍂</div>
+    <h2>Улирал яагаад солигддог вэ?</h2>
+    <p>Зун халуун, өвөл хүйтэн. Дэлхий нартай ойртдог болохоор тийм үү? — <b>Үгүй!</b> Хариулт нь дэлхийн тэнхлэгийн <b>налуу</b>-д нуугдаж байна. Өөрөө туршиж нээгээрэй.</p>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag sim">Симуляц</span> Дэлхий нарыг тойрох аялал</h3>
+    <div class="cv r16" id="cv-orbit"></div>
+    <div class="ctl">
+      <button class="btn go" id="or-play" onclick="SEA.play()">▶ Жилийг гүйлгэх</button>
+      <div class="sld"><label>Огноо: <b id="or-date">6/22</b></label><input type="range" id="or-d" min="1" max="365" value="173" oninput="SEA.set()"></div>
+    </div>
+    <div class="ctl">
+      <button class="btn" onclick="SEA.jump(81)">🌱 3/22 Хаврын тэнцэл</button>
+      <button class="btn on" onclick="SEA.jump(173)">☀️ 6/22 Зуны туйл</button>
+      <button class="btn" onclick="SEA.jump(265)">🍂 9/22 Намрын тэнцэл</button>
+      <button class="btn" onclick="SEA.jump(356)">❄️ 12/22 Өвлийн туйл</button>
+    </div>
+    <div class="ctl">
+      <div class="sld"><label>Тэнхлэгийн налуу: <b id="or-tilt">23.4°</b></label><input type="range" id="or-tl" min="0" max="40" step="0.5" value="23.4" oninput="SEA.set()"></div>
+      <button class="btn" onclick="SEA.reset()">↺ Жинхэнэ налуу (23.4°)</button>
+    </div>
+    <div class="rd">
+      <div><span>Улирал (Монголд)</span><b id="or-ssn" class="hl">—</b></div>
+      <div><span>Өдрийн урт</span><b id="or-dl">—</b></div>
+      <div><span>Үд дундын нарны өндөр</span><b id="or-alt">—</b></div>
+      <div><span>Нар хүртэлх зай</span><b id="or-dist">—</b></div>
+    </div>
+    <div class="note"><b>📍 Монгол улсыг ол</b><p>Дэлхий дээрх улаан цэг бол <b>Монгол улс</b> (ойролцоогоор <b>48° хойд өргөрөг</b>). Жилийг гүйлгэхэд энэ цэг нар руу хэрхэн ойртож, холдож байгааг ажиглаарай — яг тэр л улирлыг үүсгэж байна.</p></div>
+    <div class="warn"><b>🔬 Туршилт: налууг 0° болго!</b><p>Гулсуурыг 0° болгож жилийг гүйлгэ. Юу болов? — Өдрийн урт жилийн турш <b>өөрчлөгдөхгүй</b>, улирал алга болно! Дараа нь 40° болгож үз: улирлын ялгаа улам хурцадна. Энэ л улирлын жинхэнэ шалтгаан.</p></div>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag sim">Симуляц</span> Нарны туяа хэрхэн тусаж байна?</h3>
+    <p>Ижилхэн өргөнтэй нарны туяа <b>эгц</b> тусвал бага талбайг халаана — тэр нь халуун. <b>Налуу</b> тусвал ижил хэмжээний гэрэл том талбайд тарж, тус бүрдээ бага дулаан ногдоно — тэр нь хүйтэн.</p>
+    <div class="cv r16" id="cv-beam"></div>
+    <div class="ctl">
+      <div class="sld"><label>Туяаны өнцөг: <b id="bm-lab">65°</b></label><input type="range" id="bm-ang" min="5" max="90" step="1" value="65" oninput="SEA.beamAng()"></div>
+      <button class="btn sun" onclick="SEA.beamSet(65)">☀️ Зуны үд дунд (65°)</button>
+      <button class="btn on" onclick="SEA.beamSet(19)">❄️ Өвлийн үд дунд (19°)</button>
+      <button class="btn" onclick="SEA.beamSet(90)">📐 Эгц (90°)</button>
+    </div>
+    <div class="rd">
+      <div><span>Туяаны өнцөг</span><b id="bm-a" class="hl">—</b></div>
+      <div><span>Гэрэл тарсан талбай</span><b id="bm-s">—</b></div>
+      <div><span>Дулаан (1 нэгж талбайд)</span><b id="bm-e">—</b></div>
+    </div>
+    <div class="note"><b>Туршаад үз</b><p>Гар чийдэнгээ цаасан дээр эгц, дараа нь налуу тусгаад гэрлийн толбын хэмжээг харьцуул. Яг ийм зүйл зун, өвөл дэлхий дээр болж байна.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>📈 Жилийн турш өдрийн урт (Улаанбаатар)</h3>
+    <div class="cv r16" id="cv-dayl"></div>
+    <p style="font-size:.88em">Улаан цэг — таны сонгосон өдөр. Налууг өөрчлөхөд муруй хэрхэн өөрчлөгдөж байгааг ажигла.</p>
+
+    <div class="q" data-q="se1" data-a="1">
+      <p class="qt"><span class="num">1.</span> Улирал солигдох <b>жинхэнэ</b> шалтгаан юу вэ?</p>
+      <div class="opts two">
+        <button>Дэлхий зундаа нартай ойрхон болдог</button>
+        <button>Дэлхийн тэнхлэг налуу тул нарны туяа улирлаас хамааран өөр өнцгөөр тусдаг</button>
+        <button>Нар зундаа илүү халуун болдог</button>
+        <button>Өвөл үүл их болдог</button>
+      </div>
+      <div class="why" hidden><b>Тайлбар:</b> Дэлхий нартай 1-р сард ХАМГИЙН ойрхон (147 сая км), 7-р сард хамгийн хол (152 сая км) байдаг. Гэсэн ч Монголд 1-р сард өвөл, 7-р сард зун байна. Учир нь налуу тэнхлэг л улирлыг тодорхойлдог.</div>
+    </div>
+    <div class="q" data-q="se2" data-a="2">
+      <p class="qt"><span class="num">2.</span> Монголд зун байхад Австралид ямар улирал байх вэ?</p>
+      <div class="opts two">
+        <button>Мөн зун</button>
+        <button>Хавар</button>
+        <button>Өвөл</button>
+        <button>Улирал байдаггүй</button>
+      </div>
+      <div class="why" hidden><b>Тайлбар:</b> Хойд хагас нартай харсан үед өмнөд хагас нарнаас хазайсан байна. Тиймээс улирал эсрэгээрээ байдаг.</div>
+    </div>
+    <div class="q" data-q="se3" data-a="0">
+      <p class="qt"><span class="num">3.</span> 6-р сарын 22-нд Монголд юу болох вэ?</p>
+      <div class="opts two">
+        <button>Жилийн хамгийн урт өдөр (зуны туйл)</button>
+        <button>Жилийн хамгийн богино өдөр</button>
+        <button>Өдөр шөнө тэнцэнэ</button>
+        <button>Нар мандахгүй</button>
+      </div>
+      <div class="why" hidden><b>Тайлбар:</b> 6/22-нд хойд хагас бөмбөрцөг нар руу хамгийн их хазайсан байна — өдөр ~15 цаг 50 минут. 12/22-нд эсрэгээрээ хамгийн богино өдөр болно.</div>
+    </div>
+    <div class="concl"><b>✅ Дүгнэлт</b><p>Дэлхий нарыг <b>1 жилд</b> нэг тойрдог. Тэнхлэг нь <b>23.4°-аар налуу</b> бөгөөд орон зайд чиглэлээ хадгалдаг. Тиймээс жилийн туршид нар руу нэг удаа хойд хагас, нөгөө удаа өмнөд хагас бөмбөрцөг хазайж, нарны туяа тусах <b>өнцөг</b> ба <b>өдрийн урт</b> өөрчлөгдөн улирал солигддог.</p></div>
+  </div>
+</section>
+
+<!-- ================= САР ================= -->
+<section data-tab="moon">
+  <div class="hero">
+    <div class="big">🌙</div>
+    <h2>Сар яагаад өөр өөр хэлбэртэй харагддаг вэ?</h2>
+    <p>Заримдаа дугуй, заримдаа хавирган, заримдаа огт харагдахгүй. Гэтэл сар өөрөө хэзээ ч хэлбэрээ өөрчилдөггүй! Дэлхий, сар, нар гурвын <b>харилцан байрлал</b> л өөрчлөгддөг.</p>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag book">Сурах бичгийн туршилт 4</span> Бөмбөг ба гар чийдэн: сар яагаад гэрэлтдэг вэ?</h3>
+    <p><b>Хэрэглэгдэх зүйлс:</b> бөмбөг (сар), гар чийдэн (нар). Бөмбөгийг ширээн дээр тавьж өрөөгөө харанхуйлаад, чийдэнгээ асаана.</p>
+    <div class="cv r16" id="cv-ball"></div>
+    <div class="ctl">
+      <button class="btn" id="bl-dark" onclick="BALL.dark()">🌑 Өрөөг харанхуйлах</button>
+      <button class="btn sun" id="bl-lamp" onclick="BALL.lamp()">🔦 Гар чийдэн асаах</button>
+      <div class="sld"><label>Чийдэнгийн зүг</label><input type="range" id="bl-a" min="0" max="360" value="0" oninput="BALL.set()"></div>
+    </div>
+    <p style="font-size:.92em" id="bl-msg">Гэрэлтэй өрөөнд бөмбөг ердийн л бөмбөг харагдаж байна.</p>
+    <div class="concl"><b>✅ Дүгнэлт</b><p>Нарны гэрэл саран дээр тусахад л бидэнд сар харагдана. Хэрэв гэрэл тусахгүй бол бид сарыг харах боломжгүй. <b>Сар нь нар шиг өөрөөсөө гэрэл гаргадаггүй</b> — зөвхөн нарны гэрлийг тусгадаг.</p></div>
+    <div class="q" data-q="mo1" data-a="1">
+      <p class="qt">Сартай шөнө яагаад дулаахан байдаггүй вэ?</p>
+      <div class="opts two">
+        <button>Сар хэт жижиг учраас</button>
+        <button>Сар өөрөө дулаан гаргадаггүй, зөвхөн нарны гэрлийн багахан хэсгийг тусгадаг учраас</button>
+        <button>Сар хэт хол учраас гэрэл нь ирдэггүй</button>
+        <button>Шөнө агаар хүйтэн байдаг учраас</button>
+      </div>
+      <div class="why" hidden><b>Тайлбар:</b> Сарны гэрэл бол ойсон нарны гэрэл. Тэргэл сарны гэрэл нарнаас 400 мянга орчим дахин сул тул дулаан мэдрэгдэхгүй.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag sim">Симуляц</span> Сарны мөчлөг — 29.5 хоног</h3>
+    <p>Зүүн талд: сансраас харсан байдал (нарны гэрэл зүүн талаас тусаж байна). Баруун талд: <b>дэлхийгээс</b> харахад бидэнд ямар харагдах вэ.</p>
+    <div class="grid g2">
+      <div><div class="cv r11" id="cv-orb"><div class="cvtip">Сансраас харав</div></div></div>
+      <div><div class="cv r11" id="cv-phase"><div class="cvtip">Дэлхийгээс харав</div></div></div>
+    </div>
+    <div class="ctl">
+      <button class="btn go" id="mn-play" onclick="MOON.play()">▶ Сарыг гүйлгэх</button>
+      <div class="sld"><label>Хоног: <b id="mn-d">0</b></label><input type="range" id="mn-t" min="0" max="29.5" step="0.1" value="0" oninput="MOON.set()"></div>
+      <button class="btn go" onclick="MOON.mark()">📓 Тэмдэглэх</button>
+    </div>
+    <div class="ctl">
+      <button class="btn" onclick="MOON.jump(0)">🌑 Шинэ сар</button>
+      <button class="btn" onclick="MOON.jump(7.4)">🌓 Тэн хагас</button>
+      <button class="btn" onclick="MOON.jump(14.8)">🌕 Тэргэл сар</button>
+      <button class="btn" onclick="MOON.jump(22.1)">🌗 Сүүлийн хагас</button>
+    </div>
+    <div class="rd">
+      <div><span>Сарны нэр</span><b id="mn-nm" class="hl">—</b></div>
+      <div><span>Гэрэлтсэн хэсэг</span><b id="mn-pc">—</b></div>
+      <div><span>Аль тал нь гэрэлтэй</span><b id="mn-side">—</b></div>
+      <div><span>Хэзээ сайн харагдах вэ</span><b id="mn-see" style="font-size:.85em">—</b></div>
+    </div>
+    <div class="note"><b>Ажигла</b><p>Сансрын зурган дээр сарны <b>яг тал нь</b> үргэлж гэрэлтэй байгааг анзаараарай. Гэхдээ бид тэр гэрэлтэй хэсгийг өөр өөр өнцгөөс хардаг тул хэлбэр нь өөрчлөгдөж харагддаг.</p></div>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag book">Сурах бичгийн ажиглалт</span> 2 хоногийн зайтай ажиглалт</h3>
+    <p>Цэлмэг үдэш сар гарсан үед ажиглалтаа эхлүүлж, <b>2 хоногийн зайтай</b> давтан хийж, хэлбэрийг зурж тэмдэглэдэг. Энд «📓 Тэмдэглэх» товчоор ижил зүйлийг хийнэ — тэмдэглэсэн зургууд доор хадгалагдана.</p>
+    <div class="shots" id="mn-shots"><div class="empty">Хараахан тэмдэглээгүй байна.</div></div>
+    <div class="ctl"><button class="btn sm" onclick="MOON.auto()">⚡ 2 хоног тутмаар автоматаар тэмдэглэх</button><button class="btn sm" onclick="MOON.clear()">🗑 Цэвэрлэх</button></div>
+    <div class="q" data-q="mo2" data-a="2">
+      <p class="qt">Ажиглалтын дараа ямар дүгнэлтэд хүрэх вэ?</p>
+      <div class="opts">
+        <button>Сар үнэхээр хэлбэрээ өөрчилж, жижигрээд томордог</button>
+        <button>Сар үүлэнд ороод хагас харагддаг</button>
+        <button>Сарны гэрэлтэй хэсэг өдрөөс өдөрт өөрчлөгдөж, ойролцоогоор 29-30 хоногт нэг мөчлөг давтагдана</button>
+      </div>
+      <div class="why" hidden><b>Тайлбар:</b> Сар дэлхийг ойролцоогоор 27.3 хоногт нэг бүтэн тойрдог. Дэлхий өөрөө нарыг тойрч байдаг тул хэлбэрийн мөчлөг 29.5 хоног болдог.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag book">Сурах бичгийн туршилт 5</span> Сарны байрлалыг тодорхойлцгооё (30 минут тутам)</h3>
+    <p>Тогтсон нэг газраас, хөдөлгөөнгүй зүйлтэй (шон, мод) харьцуулж сарыг ажиглана. <b>30 минутын дараа</b> сар хаана очих вэ? — Эхлээд <b>таамагла</b>, тэгээд шалга!</p>
+    <div class="cv r16" id="cv-msky"></div>
+    <div class="ctl">
+      <button class="btn" onclick="MSKY.step()">⏭ 30 минут өнгөрөх</button>
+      <button class="btn" onclick="MSKY.reset()">↺ Дахин эхлэх</button>
+      <span class="pill">Цаг: <b id="ms-t">19:00</b></span>
+      <span class="pill">Өнцөг: <b id="ms-a">—</b></span>
+    </div>
+    <p style="font-size:.92em" id="ms-msg">Зурган дээр сар хаашаа шилжихийг таамаглаж дарж үзээрэй.</p>
+    <div class="note"><b>✋ Гараар өнцөг хэмжих арга</b><p>Нүдний харааны өндрийг <b>0°</b>, эгц дээр талыг <b>90°</b> гэж үзнэ. Нэг далдуур (гараа давхарлах бүр) ойролцоогоор <b>10°</b> болно. Ингэж сарны өндрийг хэмжиж болно.</p></div>
+    <div class="concl"><b>✅ Дүгнэлт</b><p>Сар (мөн нар, од) тэнгэрт <b>зүүн зүгээс баруун тийш</b> шилждэг мэт харагдана. Энэ нь дэлхий тэнхлэгээ эргэж байгаагийн үр дүн.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>🌏 Нэмэлт мэдээлэл: сарны тухай</h3>
+    <div class="grid g2">
+      <div><div class="quote"><b>🛰 Түүх</b><p>1959 оны 9 сарын 13-нд анх Зөвлөлт Холбоот Улс саран дээр хөлөг буулгасан. 1968 онд «Аполлон-8» хөлөг сарны тойрог замаас дэлхийг зурагт авчээ.</p></div></div>
+      <div><div class="quote"><b>🌑 Сар яаж үүссэн бэ?</b><p>Судалгаагаар дэлхий асар том биеттэй (Ангараг шиг ба түүнээс том) мөргөлдсөний хэлтэрхийнээс сар үүссэн гэсэн онол хамгийн хүчтэй нотлогдож байна.</p></div></div>
+    </div>
+    <div class="q" data-q="mo3" data-a="0">
+      <p class="qt">Зарим шөнө яагаад огт саргүй байдаг вэ?</p>
+      <div class="opts two">
+        <button>Шинэ сарны үед сарны гэрэлтэй тал нь биднээс нүүр буруулсан байдаг</button>
+        <button>Сар тэр өдөр амарч, унтарсан байдаг</button>
+        <button>Сар дэлхийн сүүдэрт бүрэн ордог</button>
+        <button>Үүл халхалдаг</button>
+      </div>
+      <div class="why" hidden><b>Тайлбар:</b> Шинэ сарны үед сар нартай нэг зүгт байрлаж, гэрэлтсэн тал нь нар руугаа харсан байна. Мөн энэ үед сар өдрийн цагаар тэнгэрт байдаг тул харагдахгүй.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ОДОД ================= -->
+<section data-tab="stars">
+  <div class="hero">
+    <div class="big">⭐</div>
+    <h2>Одыг ажиглая</h2>
+    <p>Од бол <b>асар хол оршдог нарнууд</b> — өөрсдөө гэрэл цацруулдаг. Долоон бурхан одоор Алтан гадсыг олж сурвал шөнө ч гэсэн зүг чигээ алдахгүй.</p>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag book">Сурах бичгийн ажиглалт</span> Хэрхэн бэлтгэх вэ?</h3>
+    <div class="grid g2">
+      <div>
+        <ol class="steps">
+          <li>Тэнгэр бүх тал руу чөлөөтэй харагдах <b>задгай газар</b> сонго.</li>
+          <li>Гэрлийн бохирдол багатай, <b>цэлмэг</b> үдшийг сонго.</li>
+          <li>Луужин, дэвтэр, харандаа, <b>гар чийдэн</b> (улаан гэрэлтэй бол сайн) авч яв.</li>
+          <li>Зогсох газраа <b>тэмдэглэ</b> — ажиглалт бүрийг яг тэр цэгээс хий.</li>
+          <li><b>1 цагийн зайтай</b> ажиглаж, оддын байрлалыг зур.</li>
+        </ol>
+      </div>
+      <div>
+        <div class="warn"><b>⚠ Аюулгүй байдал</b><p>Дулаан хувцас өмс, <b>том хүнтэй хамт</b> ажиглалт хий. Хотоос гарах бол эцэг эхдээ заавал хэл.</p></div>
+        <div class="note"><b>👀 Нүд дасгах</b><p>Харанхуйд гарснаас хойш <b>15-20 минутын</b> дараа нүд дасаж, олон дахин олон од харагдаж эхэлнэ. Утасныхаа дэлгэц рүү бүү хар!</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag sim">Симуляц</span> Шөнийн тэнгэр — хойд зүг рүү харав</h3>
+    <div class="cv r16" id="cv-stars"><div class="cvtip">Хойш харав · одон дээр дарж болно</div></div>
+    <div class="ctl">
+      <button class="btn go" id="st-play" onclick="STAR.play()">▶ Цагийг гүйлгэх</button>
+      <div class="sld"><label>Цаг: <b id="st-t">21:00</b></label><input type="range" id="st-h" min="18" max="30" step="0.05" value="21" oninput="STAR.set()"></div>
+      <button class="btn go" onclick="STAR.mark()">📓 Тэмдэглэх</button>
+    </div>
+    <div class="ctl">
+      <span class="pill">Сар:</span>
+      <button class="btn sm" data-mo="1" onclick="STAR.month(1)">1-р</button>
+      <button class="btn sm" data-mo="4" onclick="STAR.month(4)">4-р</button>
+      <button class="btn sm on" data-mo="7" onclick="STAR.month(7)">7-р</button>
+      <button class="btn sm" data-mo="10" onclick="STAR.month(10)">10-р</button>
+      <button class="btn" id="st-nm" onclick="STAR.names()">🏷 Нэр харуулах</button>
+      <button class="btn" id="st-ln" onclick="STAR.lines()">📐 Туслах шугам</button>
+    </div>
+    <div class="rd">
+      <div><span>Алтан гадасны өндөр</span><b id="st-pol" class="hl">48°</b></div>
+      <div><span>Одод эргэх чиглэл</span><b id="st-rot">зүүнээс баруун тийш</b></div>
+      <div><span>Тэмдэглэсэн ажиглалт</span><b id="st-cnt">0</b></div>
+    </div>
+    <div class="shots" id="st-shots"><div class="empty">Хараахан тэмдэглээгүй байна.</div></div>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Даалгавар: Алтан гадсыг ол!</h3>
+    <p><b>Заавар:</b> Долоон бурхан одны «хутганы» ирмэг дэх <b>хоёр од</b>-ыг холбож, тэр шугамыг <b>5 дахин</b> сунгавал Алтан гадас од дээр очно. Симуляц дээр Алтан гадас гэж бодсон одоо дарж үзээрэй.</p>
+    <div class="ctl">
+      <button class="btn vi" onclick="STAR.game()">🎮 Даалгавар эхлүүлэх</button>
+      <button class="btn" onclick="STAR.hint()">💡 Сануулга</button>
+      <span class="pill" id="st-msg">Товч дарж эхлүүл</span>
+    </div>
+    <div class="note"><b>Яагаад Алтан гадас чухал вэ?</b><p>Алтан гадас од дэлхий тэнхлэгээ эргэх үед байрлалаа <b>өөрчилдөггүй</b> учир ямагт <b>хойд</b> зүгийг заадаг. Бусад од Алтан гадсыг тойрч эргэнэ. Тиймээс луужингүй ч зүг чигээ мэдэж болно.</p></div>
+  </div>
+
+  <div class="card">
+    <h3><span class="tag sim">Симуляц</span> Одод яагаад өдөр харагддаггүй вэ?</h3>
+    <p>Одод өдрийн цагаар ч тэнгэрт байсаар байдаг. Гэвч <b>нарны гэрэл</b> агаар мандалд тарж, тэнгэрийг гэрэлтүүлдэг тул одны сул гэрэл дарагдаж харагдахаа больдог.</p>
+    <div class="cv r16" id="cv-day"></div>
+    <div class="ctl">
+      <div class="sld"><label>Тэнгэрийн гэрэлтэлт</label><input type="range" id="dy-b" min="0" max="100" value="0" oninput="DAYS.set()"></div>
+      <button class="btn vi" onclick="DAYS.block()">🌑 Нарны гэрлийг халхлах</button>
+    </div>
+    <p style="font-size:.92em" id="dy-msg">Гулсуурыг гүйлгэж өдөр болгоод үз — одод хаачив?</p>
+    <div class="q" data-q="st1" data-a="1">
+      <p class="qt">Өдрийн цагаар одод хаана байдаг вэ?</p>
+      <div class="opts two">
+        <button>Унтарч, орой дахин асдаг</button>
+        <button>Тэнгэрт байгаа ч нарны гэрэлд дарагдаж харагддаггүй</button>
+        <button>Дэлхийн нөгөө талд очдог</button>
+        <button>Үүлний ард нуугддаг</button>
+      </div>
+      <div class="why" hidden><b>Тайлбар:</b> Хэрэв бид нарны гэрлийг халхалж чадвал (жишээ нь бүрэн нар хиртэлтийн үед) өдөр ч гэсэн одыг харж чадна.</div>
+    </div>
+    <div class="q" data-q="st2" data-a="0">
+      <p class="qt">Од ба гараг (жишээ нь Ангараг) хоёрын гол ялгаа юу вэ?</p>
+      <div class="opts two">
+        <button>Од өөрөө гэрэл цацруулдаг, гараг нь ойсон гэрлээр гэрэлтдэг</button>
+        <button>Гараг нь одноос үргэлж том</button>
+        <button>Од хөдөлдөггүй, гараг хөдөлдөг</button>
+        <button>Ялгаагүй, нэг л зүйл</button>
+      </div>
+      <div class="why" hidden><b>Тайлбар:</b> Од бол манай нар шиг өөрөө гэрэл, дулаан үүсгэдэг асар том хийн бөмбөрцөг. Сар, гарагууд нарны гэрлийг тусгадаг.</div>
+    </div>
+    <div class="q" data-q="st3" data-a="2">
+      <p class="qt">Шөнө од яагаад аажмаар шилжиж байгаа мэт харагддаг вэ?</p>
+      <div class="opts two">
+        <button>Одод үнэхээр хурдтай нисдэг</button>
+        <button>Салхи тэднийг хөдөлгөдөг</button>
+        <button>Дэлхий тэнхлэгээ эргэж байгаа учраас</button>
+        <button>Сар тэднийг түлхдэг</button>
+      </div>
+      <div class="why" hidden><b>Тайлбар:</b> Нар өдөр шилжиж байгаа мэт харагддагтай яг ижил шалтгаан. Одод Алтан гадсыг тойрон эргэж байгаа мэт харагдана.</div>
+    </div>
+    <div class="concl"><b>✅ Дүгнэлт</b><p>Одод бол өөрөөсөө гэрэл цацруулдаг, асар хол оршдог нарнууд юм. Нарны гэрлийн улмаас өдөр од харагддаггүй. Алтан гадас од хойд зүгийг зааж, бусад од түүнийг тойрон зүүнээс баруун тийш эргэдэг.</p></div>
+  </div>
+</section>
+
+<!-- ================= АЖИГЛАЛТЫН ДЭВТЭР ================= -->
+<section data-tab="journal">
+  <div class="hero">
+    <div class="big">📓</div>
+    <h2>Ажиглалтын дэвтэр</h2>
+    <p>Симуляц дээр «📓 Тэмдэглэх» товч дарж хийсэн бүх ажиглалт энд цугларна. Хэвлээд дэвтэртээ наах, эсвэл багшдаа үзүүлж болно.</p>
+  </div>
+
+  <div class="card noprint">
+    <h3>✍️ Ажиглагчийн мэдээлэл</h3>
+    <div class="ctl">
+      <div class="sld"><label>Нэр</label><input type="text" id="j-name" placeholder="Овог нэр" style="flex:1;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid var(--line)" oninput="drawJournal()"></div>
+      <div class="sld"><label>Анги</label><input type="text" id="j-cls" placeholder="5-р анги ... бүлэг" style="flex:1;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid var(--line)" oninput="drawJournal()"></div>
+    </div>
+    <div class="ctl">
+      <button class="btn go" onclick="window.print()">🖨 Хэвлэх / PDF болгох</button>
+      <button class="btn" onclick="clearJournal()">🗑 Дэвтрийг цэвэрлэх</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 id="j-head">📋 Ажиглалтын хуудас</h3>
+    <div id="j-body"></div>
+  </div>
+</section>
+
+<!-- ================= ШАЛГАЛТ ================= -->
+<section data-tab="quiz">
+  <div class="hero">
+    <div class="big">🏆</div>
+    <h2>Өөрийгөө шалгая</h2>
+    <p>Нэгдүгээр бүлгийн 12 асуулт. Хариулт бүр дээр тайлбар гарч ирнэ — алдсан ч зүгээр, тайлбарыг уншаад ойлго!</p>
+  </div>
+
+  <div class="card noprint">
+    <div class="ctl"><button class="btn vi" onclick="quizScore()">📊 Дүнгээ харах</button><span class="pill" id="qz-info">Хариулсан: 0</span></div>
+  </div>
+
+  <div class="card">
+    <div class="q" data-q="qz1" data-a="2" data-s="2">
+      <p class="qt"><span class="num">1.</span> Сүүдэр үүсэхийн тулд юу шаардлагатай вэ?</p>
+      <div class="opts two">
+        <button>Зөвхөн гэрэл</button>
+        <button>Зөвхөн харанхуй</button>
+        <button>Гэрлийн эх үүсвэр ба гэрэл нэвтрүүлэхгүй бие</button>
+        <button>Ус ба толь</button>
+      </div>
+      <div class="why" hidden><b>Тайлбар:</b> Гэрэл шулуунаар тардаг тул биеийн ард гэрэл хүрэхгүй хэсэг үлдэж, сүүдэр болно.</div>
+    </div>
+    <div class="q" data-q="qz2" data-a="1" data-s="2">
+      <p class="qt"><span class="num">2.</span> Өглөө 8 цагт биеийн сүүдэр ямар байх вэ?</p>
+      <div class="opts two">
+        <button>Богино, хойд тийш</button>
+        <button>Урт, баруун тийш</button>
+        <button>Урт, зүүн тийш</button>
+        <button>Сүүдэр байхгүй</button>
+      </div>
+      <div class="why" hidden><b>Тайлбар:</b> Өглөө нар зүүн талд, доогуур байна → сүүдэр урт, эсрэг тал буюу баруун тийш.</div>
+    </div>
+    <div class="q" data-q="qz3" data-a="0" data-s="2">
+      <p class="qt"><span class="num">3.</span> Нэг хоногт дэлхий хэдэн градус эргэх вэ?</p>
+      <div class="opts two">
+        <button>360°</button><button>180°</button><button>90°</button><button>15°</button>
+      </div>
+      <div class="why" hidden><b>Тайлбар:</b> 24 цагт 360°, тэгэхээр 1 цагт 15° эргэнэ.</div>
+    </div>
+    <div class="q" data-q="qz4" data-a="3" data-s="2">
+      <p class="qt"><span class="num">4.</span> Үүрийн гэгээ хэзээ болдог вэ?</p>
+      <div class="opts two">
+        <button>Үд дунд</button>
+        <button>Шөнө дунд</button>
+        <button>Нар жаргасны дараа</button>
+        <button>Нар мандахын өмнөхөн</button>
+      </div>
+      <div class="why" hidden><b>Тайлбар:</b> Дэлхийн эргэлтээр манай газар гэрэлтэй хэсэг рүү ойртох үед үүрийн гэгээ, харин гарах үед үдшийн бүрий болно.</div>
+    </div>
+    <div class="q" data-q="qz5" data-a="1" data-s="2">
+      <p class="qt"><span class="num">5.</span> Дэлхий нарыг нэг тойрох хугацаа хэд вэ?</p>
+      <div class="opts two">
+        <button>24 цаг</button><button>1 жил (365 хоног)</button><button>27.3 хоног</button><button>29.5 хоног</button>
+      </div>
+      <div class="why" hidden><b>Тайлбар:</b> 24 цаг — тэнхлэгээ эргэх; 27.3 хоног — сар дэлхийг тойрох; 29.5 хоног — сарны хэлбэрийн мөчлөг.</div>
+    </div>
+    <div class="q" data-q="qz6" data-a="2" data-s="2">
+      <p class="qt"><span class="num">6.</span> Улирал солигдох шалтгаан:</p>
+      <div class="opts two">
+        <button>Дэлхий нартай ойртож холддог</button>
+        <button>Нар өөрөө халуун хүйтэн болдог</button>
+        <button>Дэлхийн тэнхлэг налуу тул туяа өөр өнцгөөр тусдаг</button>
+        <button>Сар дэлхийг тойрдог</button>
+      </div>
+      <div class="why" hidden><b>Тайлбар:</b> Дэлхий 1-р сард нартай хамгийн ойрхон байхад Монголд өвөл байдаг нь үүнийг батална.</div>
+    </div>
+    <div class="q" data-q="qz7" data-a="0" data-s="2">
+      <p class="qt"><span class="num">7.</span> 12-р сарын 22-нд Монголд юу болох вэ?</p>
+      <div class="opts two">
+        <button>Жилийн хамгийн богино өдөр</button>
+        <button>Жилийн хамгийн урт өдөр</button>
+        <button>Өдөр шөнө тэнцэнэ</button>
+        <button>Нар мандахгүй</button>
+      </div>
+      <div class="why" hidden><b>Тайлбар:</b> Өвлийн туйл. Улаанбаатарт өдөр ойролцоогоор 8 цаг 10 минут үргэлжилнэ.</div>
+    </div>
+    <div class="q" data-q="qz8" data-a="1" data-s="2">
+      <p class="qt"><span class="num">8.</span> Сар өөрөө гэрэл гаргадаг уу?</p>
+      <div class="opts two">
+        <button>Тийм, дотроо шатдаг</button>
+        <button>Үгүй, нарны гэрлийг тусгадаг</button>
+        <button>Заримдаа гаргадаг</button>
+        <button>Зөвхөн тэргэл сарны үед гаргадаг</button>
+      </div>
+      <div class="why" hidden><b>Тайлбар:</b> Бөмбөг ба гар чийдэнгийн туршилт үүнийг харуулсан: гэрэл тусахгүй бол бөмбөг харагдахгүй.</div>
+    </div>
+    <div class="q" data-q="qz9" data-a="3" data-s="2">
+      <p class="qt"><span class="num">9.</span> Сарны хэлбэр яагаад өөрчлөгддөг вэ?</p>
+      <div class="opts two">
+        <button>Сар үнэхээр хэлбэрээ өөрчилдөг</button>
+        <button>Дэлхийн сүүдэр сарны нэг хэсгийг үргэлж халхалдаг</button>
+        <button>Үүл халхалдаг</button>
+        <button>Дэлхий, сар, нар гурвын харилцан байрлал өөрчлөгддөг</button>
+      </div>
+      <div class="why" hidden><b>Тайлбар:</b> Сарны яг тал нь үргэлж гэрэлтэй байдаг ч бид түүнийг өөр өөр өнцгөөс хардаг. Үүнийг сарны мөчлөг гэнэ.</div>
+    </div>
+    <div class="q" data-q="qz10" data-a="0" data-s="2">
+      <p class="qt"><span class="num">10.</span> Сар дэлхийг ойролцоогоор хэдэн хоногт нэг бүтэн тойрдог вэ?</p>
+      <div class="opts two">
+        <button>27.3 хоног</button><button>7 хоног</button><button>365 хоног</button><button>100 хоног</button>
+      </div>
+      <div class="why" hidden><b>Тайлбар:</b> Тойрох хугацаа 27.3 хоног. Харин бидний харах хэлбэрийн мөчлөг 29.5 хоног, учир нь дэлхий өөрөө нарыг тойрч хөдөлдөг.</div>
+    </div>
+    <div class="q" data-q="qz11" data-a="2" data-s="2">
+      <p class="qt"><span class="num">11.</span> Алтан гадас од ямар зүгийг заадаг вэ?</p>
+      <div class="opts two">
+        <button>Зүүн</button><button>Өмнөд</button><button>Хойд</button><button>Баруун</button>
+      </div>
+      <div class="why" hidden><b>Тайлбар:</b> Алтан гадас дэлхийн тэнхлэгийн үргэлжлэл дээр байрладаг тул эргэлтийн үед байрлалаа өөрчилдөггүй.</div>
+    </div>
+    <div class="q" data-q="qz12" data-a="1" data-s="2">
+      <p class="qt"><span class="num">12.</span> Од гэж юу вэ?</p>
+      <div class="opts two">
+        <button>Тэнгэрт гэрэлтэх мөсөн бөөгнөрөл</button>
+        <button>Асар хол оршдог, өөрөө гэрэл цацруулдаг нарнууд</button>
+        <button>Нарны гэрлийг тусгадаг том чулуунууд</button>
+        <button>Дэлхийг тойрдог хиймэл дагуулууд</button>
+      </div>
+      <div class="why" hidden><b>Тайлбар:</b> Манай нар ч бас од. Зүгээр л бидэнд хамгийн ойрхон байгаа тул тийм том, тод харагддаг.</div>
+    </div>
+    <div id="qz-res"></div>
+  </div>
+</section>
+
+<!-- ================= БАГШИД ================= -->
+<section data-tab="teacher">
+  <div class="hero">
+    <div class="big">👩‍🏫</div>
+    <h2>Багшид зориулсан хөтөч</h2>
+    <p>Хүн ба байгаль V, Нэгдүгээр бүлэг «Орчлон ертөнцийн тухай судалцгаая» (сурах бичгийн 6–17 дугаар хуудас).</p>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Хичээлийн зорилго</h3>
+    <ul>
+      <li>Биеийн сүүдрийн урт, чиглэлээр нарны байрлалыг тодорхойлох чадвар эзэмших.</li>
+      <li>Дэлхийн тэнхлэгийн эргэлт ба өдөр шөнийн ээлжлэлийн шалтгаан холбоог тайлбарлах.</li>
+      <li>Тэнхлэгийн налуугаас улирал үүсэх зүй тогтлыг загварчилж ойлгох.</li>
+      <li>Сарны мөчлөгийг ажиглаж, хэлбэрийн өөрчлөлтийн шалтгааныг тайлбарлах.</li>
+      <li>Долоон бурхан одоор Алтан гадсыг олж, зүг чиг тодорхойлох.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>⏱ Хичээлийн явц (2 цаг × 40 мин)</h3>
+    <div class="tblw">
+      <table>
+        <thead><tr><th>Хугацаа</th><th>Үйл ажиллагаа</th><th>Таб</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">5 мин</td><td>Урьдчилсан таамаглал: «Чи юу гэж бодож байна?» 3 асуулт</td><td>🏠 Эхлэл</td></tr>
+          <tr><td class="mono">15 мин</td><td>Сүүдрийн туршилт 1, 2 — таамаглал → шалгалт → дүгнэлт</td><td>🌞 Сүүдэр</td></tr>
+          <tr><td class="mono">15 мин</td><td>Глобус, гар чийдэнгийн туршилт (бодит + симуляц)</td><td>🌍 Өдөр шөнө</td></tr>
+          <tr><td class="mono">5 мин</td><td>Дүгнэлт, гэрийн даалгавар өгөх</td><td>—</td></tr>
+          <tr><td class="mono">15 мин</td><td>Улирал: налууг 0° болгож «юу болох вэ?» судалгаа</td><td>🍂 Улирал</td></tr>
+          <tr><td class="mono">15 мин</td><td>Бөмбөг–чийдэнгийн туршилт, сарны мөчлөг ажиглалт</td><td>🌙 Сар</td></tr>
+          <tr><td class="mono">10 мин</td><td>Алтан гадас олох даалгавар (хос ажил)</td><td>⭐ Одод</td></tr>
+          <tr><td class="mono">10 мин</td><td>Шалгалт, ажиглалтын дэвтэр хэвлэх</td><td>🏆 📓</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🧰 Бодит туршилтын хэрэглэгдэхүүн</h3>
+    <div class="grid g2">
+      <div><ul>
+        <li><b>Сүүдэр:</b> элс хийсэн сав, шулуун саваа, цаг, шохой/тэмдэглэгээ</li>
+        <li><b>Гэрэл:</b> гар чийдэн (тод), ном, тос цаас, тунгалаг шил</li>
+        <li><b>Өдөр шөнө:</b> глобус эсвэл бөмбөг, наалт (Монголыг тэмдэглэх), харанхуй өрөө</li>
+      </ul></div>
+      <div><ul>
+        <li><b>Улирал:</b> налуу тэнхлэгтэй глобус, гэрлийн эх үүсвэр, ширээ (тойрог зам)</li>
+        <li><b>Сар:</b> цагаан бөмбөг (пенопласт), гар чийдэн</li>
+        <li><b>Од:</b> луужин, тэнгэрийн зураг, улаан гэрэлтэй гар чийдэн</li>
+      </ul></div>
+    </div>
+    <div class="note"><b>Санамж</b><p>Хэрэв бодит хэрэглэгдэхүүн дутмаг бол симуляц бүрэн орлож чадна. Хамгийн үр дүнтэй нь <b>эхлээд симуляцаар таамаглал гаргаж</b>, дараа нь бодит туршилтаар шалгах.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>⚠ Түгээмэл буруу ойлголт ба залруулга</h3>
+    <div class="tblw">
+      <table>
+        <thead><tr><th>Сурагчийн буруу ойлголт</th><th>Хэрхэн залруулах вэ</th></tr></thead>
+        <tbody>
+          <tr><td>«Нар дэлхийг тойрдог»</td><td>Глобусын симуляц дээр дэлхийг зогсоож, эргүүлж харьцуулах. Сүүдрийн чиглэлийн өөрчлөлтийг холбох.</td></tr>
+          <tr><td>«Зун дэлхий нартай ойрхон болдог»</td><td>«Улирал» таб дээрх <b>Нар хүртэлх зай</b> уншилтыг 1 ба 7-р сард харьцуулах (147 ↔ 152 сая км).</td></tr>
+          <tr><td>«Сар өөрөө гэрэлтдэг»</td><td>Бөмбөг–чийдэнгийн туршилт: харанхуй өрөөнд бөмбөг огт харагдахгүй.</td></tr>
+          <tr><td>«Сарны хэлбэрийг дэлхийн сүүдэр үүсгэдэг»</td><td>Сансрын харагдацыг харуулж, сарны тал нь үргэлж гэрэлтэй байгааг заах. Сүүдэр нь зөвхөн хиртэлтийн үед л оролцоно.</td></tr>
+          <tr><td>«Одод өдөр унтардаг»</td><td>«Нарны гэрлийг халхлах» симуляц.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>✅ Хариултын түлхүүр (шалгалт)</h3>
+    <p style="font-variant-numeric:tabular-nums">1-В · 2-Б · 3-А · 4-Г · 5-Б · 6-В · 7-А · 8-Б · 9-Г · 10-А · 11-В · 12-Б</p>
+    <div class="note"><b>Үнэлгээ</b><p>Симуляц бүрд од (⭐) цуглуулна: таамаглал зөв — 2⭐, ажиглалт бүрэн — 3⭐, Алтан гадас олох — 4⭐, шалгалтын асуулт тус бүр — 2⭐. Нийт <b>50⭐</b> орчим боломжтой.</p></div>
+  </div>
+
+  <div class="card">
+    <h3>🏠 Гэрийн даалгаврын санал</h3>
+    <ol class="steps">
+      <li><b>Наран цаг:</b> хашаандаа саваа босгож, өглөө–үд–орой сүүдрийн үзүүрийг тэмдэглэ. Зураг авч ирээрэй.</li>
+      <li><b>Сарны хуанли:</b> 2 хоног тутам 2 долоо хоногийн турш сарны хэлбэрийг зурж, «Ажиглалтын дэвтэр»-тэй харьцуул.</li>
+      <li><b>Од ажиглалт:</b> Том хүнтэй хамт цэлмэг үдэш Долоон бурханг олж, Алтан гадсаар хойд зүгээ тодорхойл. 1 цагийн зайтай 2 удаа зур.</li>
+      <li><b>Ярилцлага:</b> Ах эгч, эмээ өвөөгөөсөө «Долоон бурхан», «Алтан гадас»-ын тухай ямар домог мэдэхийг асууж бич.</li>
+    </ol>
+  </div>
+
+  <div class="card noprint" style="border:1px solid rgba(167,139,250,.45);background:linear-gradient(135deg,rgba(167,139,250,.16),rgba(62,167,255,.10))">
+    <h3>🎓 Та ч бас ийм хичээл хийж чадна</h3>
+    <p>Энэ хичээлийг хиймэл оюун ухаан ашиглан бүтээсэн — програмчлалын мэдлэг шаардаагүй. Өөрийн заадаг сэдвээр яг ийм интерактив, симуляцтай цахим хичээл хийж сурахыг хүсвэл доорх холбоосоор орж дэлгэрэнгүй мэдээлэлтэй танилцаарай.</p>
+    <div class="cta-wrap">
+      <a class="cta" href="https://tsahimsurgalt.mn/ai-event2.php" target="_blank" rel="noopener">
+        <span class="ic">🚀</span>
+        <span>Ийм хичээл хийж сурах<small>tsahimsurgalt.mn · хиймэл оюуны онлайн сургалт</small></span>
+      </a>
+    </div>
+  </div>
+
+</section>
+
+<!--@SECTIONS-->
+</main>
+
+<footer>
+  <div class="cta-wrap noprint">
+    <a class="cta" href="https://tsahimsurgalt.mn/ai-event2.php" target="_blank" rel="noopener">
+      <span class="ic">🎓</span>
+      <span>Ийм хичээл хийж сурах<small>tsahimsurgalt.mn — дэлгэрэнгүй</small></span>
+    </a>
+  </div>
+  <p>Хүн ба байгаль V — Ерөнхий боловсролын сургуулийн 5 дугаар ангийн сурах бичгийн Нэгдүгээр бүлэгт тулгуурлав.</p>
+  <p>Интернэтгүй ажиллана • Бүх симуляци энэ файл дотор</p>
+</footer>
+
+<script>
+/* =========================================================================
+   ҮНДСЭН ТУСЛАХ КОД
+   ========================================================================= */
+const $  = (s,r)=> (r||document).querySelector(s);
+const $$ = (s,r)=> Array.from((r||document).querySelectorAll(s));
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const RAD=Math.PI/180, DEG=180/Math.PI;
+const LAT=47.92;                 // Улаанбаатарын өргөрөг
+const pad2=n=>String(Math.floor(n)).padStart(2,'0');
+const hhmm=h=>{ h=(h%24+24)%24; return pad2(h)+':'+pad2(Math.round((h%1)*60)%60); };
+
+/* ---- Төлөв ---- */
+const ST = { stars:0, done:{}, sound:true, fs:1 };
+function save(){ try{ localStorage.setItem('orchlon-v1', JSON.stringify({stars:ST.stars,done:ST.done,sound:ST.sound,fs:ST.fs})); }catch(e){} }
+function load(){
+  try{
+    const d=JSON.parse(localStorage.getItem('orchlon-v1')||'{}');
+    if(d && typeof d==='object'){ Object.assign(ST,d); }
+  }catch(e){}
+}
+
+/* ---- Дуу ---- */
+let AC=null;
+function beep(kind){
+  if(!ST.sound) return;
+  try{
+    AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+    const o=AC.createOscillator(), g=AC.createGain();
+    o.connect(g); g.connect(AC.destination);
+    const t=AC.currentTime;
+    const notes = kind==='ok'?[660,880]:kind==='bad'?[300,190]:[520,520];
+    o.frequency.setValueAtTime(notes[0],t);
+    o.frequency.setValueAtTime(notes[1],t+.09);
+    g.gain.setValueAtTime(.14,t);
+    g.gain.exponentialRampToValueAtTime(.001,t+.28);
+    o.start(t); o.stop(t+.3);
+  }catch(e){}
+}
+function toggleSound(){ ST.sound=!ST.sound; $('#btn-snd').textContent=ST.sound?'🔊':'🔇'; $('#btn-snd').classList.toggle('on',!ST.sound); save(); toast(ST.sound?'Дуу асав':'Дуу унтрав'); }
+
+/* ---- Мэдэгдэл, оноо ---- */
+let tt=null;
+function toast(msg,kind){
+  const el=$('#toast'); el.textContent=msg;
+  el.className='on'+(kind?' '+kind:'');
+  clearTimeout(tt); tt=setTimeout(()=>el.className='',2200);
+}
+function addStar(n){
+  ST.stars+=n; $('#stars').textContent=ST.stars;
+  const s2=$('#stars2'); if(s2) s2.textContent=ST.stars;
+  save();
+  const s=$('#stars'); s.style.transform='scale(1.5)'; setTimeout(()=>s.style.transform='',220);
+}
+function confetti(){
+  const box=$('#conf'), cols=['#ffc53d','#3ea7ff','#a78bfa','#34d399','#f472b6','#fff'];
+  for(let i=0;i<44;i++){
+    const d=document.createElement('div'); d.className='cfi';
+    d.style.left=Math.random()*100+'vw';
+    d.style.top='-20px';
+    d.style.background=cols[i%cols.length];
+    d.style.animationDelay=(Math.random()*.5)+'s';
+    box.appendChild(d); setTimeout(()=>d.remove(),2400);
+  }
+}
+function bumpFont(){ ST.fs = ST.fs>=1.3?.9:ST.fs+.1; document.documentElement.style.setProperty('--fs',ST.fs); save(); toast('Үсгийн хэмжээ '+Math.round(ST.fs*100)+'%'); }
+function toggleFS(){ if(!document.fullscreenElement) document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
+function resetAll(){
+  if(!confirm('Оноо болон бүх хариултыг цэвэрлэх үү?')) return;
+  ST.stars=0; ST.done={}; save();
+  location.reload();
+}
+
+/* =========================================================================
+   ЗУРАГЛАХ ТАЙЗ (canvas)
+   ========================================================================= */
+const SCENES=[];
+class Scene{
+  constructor(sel, drawFn){
+    this.wrap=$(sel); if(!this.wrap) return;
+    this.cvs=document.createElement('canvas');
+    this.wrap.appendChild(this.cvs);
+    this.ctx=this.cvs.getContext('2d');
+    this.drawFn=drawFn; this.w=0; this.h=0; this.playing=false; this.t0=0;
+    this.sel=sel;
+    SCENES.push(this);
+    const ro=new ResizeObserver(()=>this.fit());
+    ro.observe(this.wrap);
+    this.fit();
+  }
+  fit(){
+    const r=this.wrap.getBoundingClientRect();
+    if(!r.width) return;
+    const dpr=Math.min(window.devicePixelRatio||1, 2.5);
+    this.w=r.width; this.h=r.height;
+    this.cvs.width=Math.round(r.width*dpr); this.cvs.height=Math.round(r.height*dpr);
+    this.ctx.setTransform(dpr,0,0,dpr,0,0);
+    this.draw();
+  }
+  draw(){ if(!this.ctx||!this.w) return; this.ctx.clearRect(0,0,this.w,this.h); this.drawFn(this.ctx,this.w,this.h,this); }
+  play(fn){ this.tick=fn; if(this.playing) return; this.playing=true; this.t0=performance.now(); this._loop(); }
+  stop(){ this.playing=false; }
+  _loop(){
+    if(!this.playing) return;
+    const now=performance.now(), dt=Math.min(.05,(now-this.t0)/1000); this.t0=now;
+    if(this.tick) this.tick(dt);
+    this.draw();
+    requestAnimationFrame(()=>this._loop());
+  }
+  png(){ return this.cvs.toDataURL('image/png'); }
+}
+
+/* ---- Зурах туслахууд ---- */
+function rr(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+function disc(c,x,y,r,fill){ c.beginPath(); c.arc(x,y,r,0,7); c.fillStyle=fill; c.fill(); }
+function txt(c,s,x,y,size,col,align,weight){
+  c.font=(weight||600)+' '+(size||12)+'px "Segoe UI",system-ui,sans-serif';
+  c.fillStyle=col||'#e9edff'; c.textAlign=align||'center'; c.textBaseline='middle'; c.fillText(s,x,y);
+}
+function glow(c,x,y,r,c1,c2){
+  const g=c.createRadialGradient(x,y,0,x,y,r);
+  g.addColorStop(0,c1); g.addColorStop(1,c2);
+  c.fillStyle=g; c.beginPath(); c.arc(x,y,r,0,7); c.fill();
+}
+function line(c,x1,y1,x2,y2,col,w,dash){
+  c.save(); c.beginPath(); c.setLineDash(dash||[]); c.moveTo(x1,y1); c.lineTo(x2,y2);
+  c.strokeStyle=col; c.lineWidth=w||1; c.stroke(); c.restore();
+}
+/* Одон орны нийтлэг тооцоо */
+function decl(dayOfYear, tilt){ return (tilt===undefined?23.44:tilt)*Math.sin(2*Math.PI*(dayOfYear-81)/365.25); }  // нарны хазайлт (3/22-нд 0°)
+const MON=[31,28,31,30,31,30,31,31,30,31,30,31];
+const MONN=['1-р','2-р','3-р','4-р','5-р','6-р','7-р','8-р','9-р','10-р','11-р','12-р'];
+function md(day){ let d=Math.round(clamp(day,1,365)), m=0; while(d>MON[m]){ d-=MON[m]; m++; } return {m:m+1,d:d,s:(m+1)+'/'+d}; }
+function sunPos(hour, dec, lat){
+  lat=(lat===undefined?LAT:lat);
+  const H=(hour-12)*15*RAD, d=dec*RAD, f=lat*RAD;
+  const sinAlt=Math.sin(f)*Math.sin(d)+Math.cos(f)*Math.cos(d)*Math.cos(H);
+  const alt=Math.asin(clamp(sinAlt,-1,1));
+  const az=Math.atan2(Math.sin(H), Math.cos(H)*Math.sin(f)-Math.tan(d)*Math.cos(f)); // өмнөдөөс баруун тийш +
+  return {alt:alt*DEG, az:az*DEG};
+}
+function dayLength(dec, lat){
+  lat=(lat===undefined?LAT:lat);
+  const x=-Math.tan(lat*RAD)*Math.tan(dec*RAD);
+  if(x<=-1) return 24; if(x>=1) return 0;
+  return 2*Math.acos(x)*DEG/15;
+}
+function dirName(east,north){
+  const a=(Math.atan2(east,north)*DEG+360)%360;
+  const N=['хойд','зүүн хойд','зүүн','зүүн өмнөд','өмнөд','баруун өмнөд','баруун','баруун хойд'];
+  return N[Math.round(a/45)%8];
+}
+
+/* =========================================================================
+   ТАБ СОЛИХ
+   ========================================================================= */
+const TABS=[
+  ['home','🏠','Эхлэл'],
+  ['shadow','🌞','Сүүдэр'],
+  ['daynight','🌍','Өдөр шөнө'],
+  ['season','🍂','Улирал'],
+  ['moon','🌙','Сарны хэлбэр'],
+  ['stars','⭐','Одыг ажиглая'],
+  ['journal','📓','Ажиглалтын дэвтэр'],
+  ['quiz','🏆','Шалгалт'],
+  ['teacher','👩‍🏫','Багшид']
+];
+let TAB='home';
+function buildNav(){
+  $('#nav').innerHTML=TABS.map(t=>`<button data-t="${t[0]}" onclick="setTab('${t[0]}')">${t[1]} ${t[2]}</button>`).join('');
+}
+function setTab(t){
+  TAB=t;
+  $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  $$('main>section').forEach(s=>s.classList.toggle('on',s.dataset.tab===t));
+  window.scrollTo({top:0,behavior:'instant'});
+  SCENES.forEach(s=>{ if(!s.wrap.closest('section')||s.wrap.closest('section').dataset.tab!==t) s.stop(); });
+  setTimeout(()=>SCENES.forEach(s=>{ if(s.wrap.closest('section')&&s.wrap.closest('section').dataset.tab===t) s.fit(); }),30);
+  if(typeof onTab==='function') onTab(t);
+}
+
+/* =========================================================================
+   АСУУЛТУУД (data-a = зөв хариултын дугаар, 0-оос)
+   ========================================================================= */
+function initQuestions(){
+  $$('.q').forEach(q=>{
+    const opts=$$('.opts button',q);
+    opts.forEach((b,i)=>{
+      b.onclick=()=>{
+        if(q.dataset.locked) return;
+        q.dataset.locked='1';
+        const right=+q.dataset.a;
+        opts.forEach((x,j)=>{ x.disabled=true; if(j===right) x.classList.add('ok'); });
+        const why=$('.why',q); if(why) why.hidden=false;
+        if(i===right){
+          beep('ok');
+          if(!ST.done[q.dataset.q]){ ST.done[q.dataset.q]=1; addStar(+(q.dataset.s||1)); toast('Зөв! +'+(q.dataset.s||1)+'⭐','good'); }
+          else toast('Зөв!','good');
+        }else{
+          b.classList.add('no'); beep('bad'); toast('Дахин бодоод үзээрэй','bad');
+        }
+        updateProgress();
+      };
+    });
+  });
+}
+function updateProgress(){
+  const all=$$('.q').length, ok=$$('.q').filter(q=>ST.done[q.dataset.q]).length;
+  const p=$('#allprog'); if(p) p.style.width=(all?ok/all*100:0)+'%';
+  const n=$('#allprogn'); if(n) n.textContent=ok+' / '+all;
+}
+
+/* =========================================================================
+   АЖИГЛАЛТЫН ДЭВТЭР
+   ========================================================================= */
+const JOURNAL={shadow:[],moon:[],stars:[],sky:[]};
+function jAdd(kind,item){ JOURNAL[kind].push(item); renderJournal(); }
+function renderJournal(){ if(typeof drawJournal==='function') drawJournal(); }
+
+/* =========================================================================
+   МОДУЛИУД
+   ========================================================================= */
+const INITS=[];
+function initModules(){ INITS.forEach(f=>{ try{ f(); }catch(e){ console.error(e); } }); }
+/* ---- Өнгө холих, тэнгэрийн өнгө ---- */
+function hex2(h){ return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]; }
+function mix(a,b,t){
+  const A=hex2(a),B=hex2(b); t=clamp(t,0,1);
+  return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')+')';
+}
+const PAL={ night:['#050818','#0e1638'], dusk:['#221f5e','#ff9a5a'], day:['#1a5ea8','#a9dcff'] };
+function skyPair(alt){
+  if(alt>=12) return PAL.day;
+  if(alt>=0){ const t=alt/12; return [mix(PAL.dusk[0],PAL.day[0],t), mix(PAL.dusk[1],PAL.day[1],t)]; }
+  if(alt>=-9){ const t=(alt+9)/9; return [mix(PAL.night[0],PAL.dusk[0],t), mix(PAL.night[1],PAL.dusk[1],t)]; }
+  return PAL.night;
+}
+function paintSky(c,w,h,hor,alt){
+  const p=skyPair(alt);
+  const g=c.createLinearGradient(0,0,0,hor);
+  g.addColorStop(0,p[0]); g.addColorStop(1,p[1]);
+  c.fillStyle=g; c.fillRect(0,0,w,hor);
+  if(alt<-2){                                    // одод
+    const k=clamp((-alt-2)/8,0,1);
+    c.save(); c.globalAlpha=k;
+    for(let i=0;i<60;i++){
+      const x=((i*137.5)%100)/100*w, y=((i*71.3)%100)/100*hor*.92;
+      disc(c,x,y,(i%4===0?1.6:1),'#fff');
+    }
+    c.restore();
+  }
+}
+
+/* =========================================================================
+   МОДУЛЬ 1 — СҮҮДЭР
+   ========================================================================= */
+/* 1.1 Гэрэл шулуунаар тардаг */
+const RAY={
+  m:0, sc:null,
+  mat(i){ this.m=i; [0,1,2].forEach(k=>$('#mat-'+k).classList.toggle('on',k===i)); this.sc.draw(); },
+  set(){ this.sc.draw(); },
+  draw(c,w,h){
+    c.fillStyle='#080c20'; c.fillRect(0,0,w,h);
+    const Lx=w*.08, Ly=h*.5;
+    const d=+$('#ray-d').value, hh=+$('#ray-h').value;
+    const Ox=Lx+(w*.72)*(.22+.78*d/100), Sx=w*.84;
+    const ho=h*hh/900;                                   // биеийн хагас өндөр
+    const k=(Sx-Lx)/(Ox-Lx), hs=Math.min(ho*k,h*.46);
+    const op=[1,.45,.08][this.m];
+
+    /* дэлгэц (хана) */
+    c.fillStyle='#141b3f'; c.fillRect(Sx,0,w-Sx,h);
+    /* гэрлийн конус */
+    const g=c.createRadialGradient(Lx,Ly,4,Lx,Ly,w);
+    g.addColorStop(0,'rgba(255,220,140,.5)'); g.addColorStop(1,'rgba(255,220,140,.05)');
+    c.beginPath(); c.moveTo(Lx,Ly);
+    c.lineTo(w,Ly-h*.72); c.lineTo(w,Ly+h*.72); c.closePath();
+    c.fillStyle=g; c.fill();
+    /* гэрэлтсэн хана */
+    const wg=c.createLinearGradient(0,Ly-h*.5,0,Ly+h*.5);
+    wg.addColorStop(0,'rgba(255,228,160,.18)'); wg.addColorStop(.5,'rgba(255,228,160,.42)'); wg.addColorStop(1,'rgba(255,228,160,.18)');
+    c.fillStyle=wg; c.fillRect(Sx,0,w-Sx,h);
+    /* сүүдрийн муж (агаарт) */
+    if(op>.15){
+      c.save(); c.globalAlpha=op*.55;
+      c.beginPath(); c.moveTo(Ox,Ly-ho); c.lineTo(Sx,Ly-hs); c.lineTo(Sx,Ly+hs); c.lineTo(Ox,Ly+ho); c.closePath();
+      c.fillStyle='#04060f'; c.fill(); c.restore();
+    }
+    /* хана дээрх сүүдэр */
+    c.save(); c.globalAlpha=op;
+    c.fillStyle='#05070f'; c.fillRect(Sx,Ly-hs,w-Sx,hs*2); c.restore();
+    if(op>.15){
+      c.save(); c.setLineDash([4,4]); c.strokeStyle='rgba(255,255,255,.35)'; c.lineWidth=1;
+      c.strokeRect(Sx,Ly-hs,w-Sx,hs*2); c.restore();
+      txt(c,'сүүдэр',(Sx+w)/2,Ly,11,'rgba(255,255,255,.75)');
+    }
+    /* туяа шугамууд */
+    for(let i=-5;i<=5;i++){
+      const u=i/5*1.45, yO=Ly+u*ho, yW=Ly+u*ho*k;
+      const hits=Math.abs(u)<=1;
+      if(hits&&op>.9) line(c,Lx,Ly,Ox,yO,'rgba(255,228,160,.8)',1.3);
+      else line(c,Lx,Ly,Sx,clamp(yW,-h,2*h),'rgba(255,228,160,'+(hits?(1-op)*.6+.12:.55)+')',1.2);
+    }
+    line(c,Lx,Ly,Sx,Ly-hs,'rgba(255,240,190,.95)',1.6,[5,4]);
+    line(c,Lx,Ly,Sx,Ly+hs,'rgba(255,240,190,.95)',1.6,[5,4]);
+    /* бие */
+    const cols=['#8c4a22','#efe7c8','#9fd8ff'];
+    c.save(); c.globalAlpha=this.m===2?.4:1;
+    rr(c,Ox-8,Ly-ho,16,ho*2,4); c.fillStyle=cols[this.m]; c.fill();
+    c.strokeStyle='rgba(255,255,255,.4)'; c.lineWidth=1.5; c.stroke(); c.restore();
+    txt(c,['📕','📄','🔷'][this.m],Ox,Ly-ho-15,15,'#fff');
+    txt(c,'бие',Ox,Ly+ho+16,10,'#a7b2dd');
+    /* чийдэн */
+    glow(c,Lx,Ly,42,'rgba(255,215,120,.75)','rgba(255,215,120,0)');
+    disc(c,Lx,Ly,9,'#fff6cf');
+    txt(c,'💡',Lx,Ly+26,15,'#fff');
+    txt(c,'гэрлийн эх үүсвэр',Lx,Ly+45,10,'#a7b2dd');
+    txt(c,'дэлгэц',Sx+(w-Sx)/2,14,11,'#cbd5f5');
+
+    const cm=(hh/5), scm=cm*k;
+    $('#ray-r1').textContent=scm.toFixed(1)+' см';
+    $('#ray-r2').textContent=['Бүрэн харанхуй','Хагас бүдэг','Бараг сүүдэргүй'][this.m];
+    $('#ray-r3').textContent = this.m===2 ? 'Гэрэл нэвтэрч байна — сүүдэр үүсэхгүй'
+      : 'Бие '+cm.toFixed(1)+' см → сүүдэр '+scm.toFixed(1)+' см ('+k.toFixed(1)+' дахин)';
+  }
+};
+
+/* 1.2 Наран цаг */
+const SUN={
+  h:8, decs:[0,23.44,0,-23.44], s:1, recs:[], sc:null, run:false,
+  set(){ this.h=+$('#sun-h').value; this.sc.draw(); },
+  season(i){ this.s=i; [0,1,2,3].forEach(k=>$('#ssn-'+k).classList.toggle('on',k===i)); this.sc.draw(); },
+  play(){
+    this.run=!this.run;
+    $('#sun-play').textContent=this.run?'⏸ Зогсоох':'▶ Өдрийг гүйлгэх';
+    if(this.run) this.sc.play(dt=>{
+      this.h+=dt*2.2; if(this.h>21) this.h=3;
+      $('#sun-h').value=this.h;
+    });
+    else this.sc.stop();
+  },
+  mark(){
+    const d=this.decs[this.s], p=sunPos(this.h,d);
+    if(p.alt<=1){ toast('Нар хараахан мандаагүй/жаргасан байна','bad'); return; }
+    const L=1/Math.tan(p.alt*RAD);
+    const dir=dirName(Math.sin(p.az*RAD),Math.cos(p.az*RAD));
+    this.recs.push({t:this.h,alt:p.alt,len:L,dir});
+    this.recs.sort((a,b)=>a.t-b.t);
+    jAdd('shadow',{t:hhmm(this.h),alt:p.alt.toFixed(0)+'°',len:L.toFixed(2)+' м',dir,ssn:['Хавар','Зун','Намар','Өвөл'][this.s]});
+    this.tbl(); beep('ok');
+    if(this.recs.length===6){ addStar(3); confetti(); toast('6 ажиглалт бүрэн! +3⭐','good'); }
+    else toast('Тэмдэглэлээ ('+this.recs.length+'/6)','good');
+    this.sc.draw();
+  },
+  tbl(){
+    const tb=$('#sun-tbl tbody');
+    if(!this.recs.length){ tb.innerHTML='<tr><td colspan="5" class="empty">Ажиглалт хийгээгүй байна.</td></tr>'; return; }
+    tb.innerHTML=this.recs.map((r,i)=>
+      `<tr><td>${i+1}</td><td class="mono">${hhmm(r.t)}</td><td class="mono">${r.alt.toFixed(0)}°</td><td class="mono">${r.len<12?r.len.toFixed(2):'12+'}</td><td>${r.dir}</td></tr>`).join('');
+  },
+  draw(c,w,h){
+    /* Өмнөд зүг рүү харж байна: дэлгэцийн ДЭЭШ = алс = өмнөд зүг, ДООШ = бидний зүг = хойд зүг.
+       Зүүн (дорно) зүг зүүн гар талд байна. */
+    const hor=h*.52, gy=hor+h*.24, S=w*.34/3, YK=.36;
+    const dec=this.decs[this.s], p=sunPos(this.h,dec);
+    paintSky(c,w,h,hor,p.alt);
+    /* газар */
+    const gg=c.createLinearGradient(0,hor,0,h);
+    gg.addColorStop(0,p.alt>0?'#4a6b3a':'#1b2436'); gg.addColorStop(1,p.alt>0?'#2d4426':'#101728');
+    c.fillStyle=gg; c.fillRect(0,hor,w,h-hor);
+    /* уулс */
+    c.beginPath(); c.moveTo(0,hor);
+    for(let x=0;x<=w;x+=w/8){ c.lineTo(x, hor-14-10*Math.sin(x*.013)-8*Math.cos(x*.021)); }
+    c.lineTo(w,hor); c.closePath();
+    c.fillStyle=p.alt>0?'rgba(40,60,80,.55)':'rgba(10,14,30,.85)'; c.fill();
+
+    /* луужингийн цагираг */
+    c.save(); c.translate(w/2,gy); c.scale(1,YK);
+    c.beginPath(); c.arc(0,0,w*.34,0,7); c.strokeStyle='rgba(255,255,255,.22)'; c.lineWidth=2; c.stroke();
+    c.beginPath(); c.arc(0,0,w*.17,0,7); c.strokeStyle='rgba(255,255,255,.12)'; c.stroke();
+    c.restore();
+    txt(c,'ӨМНӨД',w/2,gy-w*.34*YK-10,11,'#cbd5f5');
+    txt(c,'ХОЙД',w/2,gy+w*.34*YK+11,11,'#cbd5f5');
+    txt(c,'ЗҮҮН',w/2-w*.34-4,gy,11,'#cbd5f5','right');
+    txt(c,'БАРУУН',w/2+w*.34+4,gy,11,'#cbd5f5','left');
+
+    /* газрын цэг → дэлгэц: зүүн зүг = зүүн тал, хойд зүг = доош (бидний зүг) */
+    const G=(ge,gn)=>[w/2-ge*S, gy+gn*S*YK];
+    /* өмнөх тэмдэглэгээ */
+    this.recs.forEach(r=>{
+      const pp=sunPos(r.t,dec); if(pp.alt<=1) return;
+      const L=Math.min(1/Math.tan(pp.alt*RAD),7);
+      const P=G(Math.sin(pp.az*RAD)*L, Math.cos(pp.az*RAD)*L);
+      disc(c,P[0],P[1],4,'rgba(255,209,102,.9)');
+      txt(c,hhmm(r.t),P[0],P[1]-11,9,'rgba(255,209,102,.9)');
+    });
+
+    /* элсэн сав (сүүдрийн дор) */
+    const hpx=S*1.0;
+    c.fillStyle='#d9c48a'; rr(c,w/2-13,gy-6,26,13,4); c.fill();
+    c.fillStyle='#8c6b3f'; rr(c,w/2-16,gy+5,32,12,3); c.fill();
+    /* сүүдэр — газарт унана, тиймээс савны дээгүүр зурагдана */
+    if(p.alt>0.5){
+      const L=Math.min(1/Math.tan(p.alt*RAD),7.5);
+      const P=G(Math.sin(p.az*RAD)*L, Math.cos(p.az*RAD)*L);
+      const bx=w/2, by=gy;
+      const dx=P[0]-bx, dy=P[1]-by, len=Math.hypot(dx,dy)||1;
+      const nx=-dy/len*5, ny=dx/len*5;
+      c.beginPath();
+      c.moveTo(bx+nx,by+ny); c.lineTo(P[0]+nx*.5,P[1]+ny*.5);
+      c.lineTo(P[0]-nx*.5,P[1]-ny*.5); c.lineTo(bx-nx,by-ny); c.closePath();
+      const sg=c.createLinearGradient(bx,by,P[0],P[1]);
+      sg.addColorStop(0,'rgba(5,8,20,.78)'); sg.addColorStop(1,'rgba(5,8,20,.38)');
+      c.fillStyle=sg; c.fill();
+      disc(c,P[0],P[1],3.5,'rgba(255,255,255,.5)');
+      txt(c,(1/Math.tan(p.alt*RAD)).toFixed(1)+' м',(bx+P[0])/2,(by+P[1])/2-12,11,'#fff');
+    }
+    /* саваа */
+    const rodg=c.createLinearGradient(w/2-3,0,w/2+3,0);
+    rodg.addColorStop(0,'#f0e4c8'); rodg.addColorStop(1,'#b59a6a');
+    c.fillStyle=rodg; c.fillRect(w/2-3,gy-hpx,6,hpx);
+    txt(c,'1 м',w/2+12,gy-hpx/2,10,'#e9edff','left');
+
+    /* нар */
+    if(p.alt>-4){
+      const sx=w/2+Math.sin(p.az*RAD)*Math.cos(p.alt*RAD)*w*.42;
+      const sy=hor-Math.sin(p.alt*RAD)*hor*.86;
+      glow(c,sx,sy,46,'rgba(255,220,120,.85)','rgba(255,190,80,0)');
+      disc(c,sx,sy,15,'#fff3c4');
+      if(p.alt>0) line(c,sx,sy+16,w/2,gy-hpx,'rgba(255,235,170,.35)',1.5,[6,5]);
+    }
+    /* цаг */
+    rr(c,10,h-34,86,26,9); c.fillStyle='rgba(5,8,24,.7)'; c.fill();
+    txt(c,'🕐 '+hhmm(this.h),53,h-21,13,'#ffd166');
+
+    /* уншилтууд */
+    const L=1/Math.tan(Math.max(p.alt,.1)*RAD);
+    const dl=dayLength(dec), rise=12-dl/2, set=12+dl/2;
+    $('#sun-t').textContent=hhmm(this.h);
+    $('#sun-alt').textContent=p.alt>0?p.alt.toFixed(0)+'°':'жаргасан';
+    $('#sun-az').textContent=p.alt>0?dirName(-Math.sin(p.az*RAD),-Math.cos(p.az*RAD)):'—';
+    $('#sun-len').textContent=p.alt>1?(L<20?L.toFixed(2)+' м':'маш урт'):'сүүдэргүй';
+    $('#sun-dir').textContent=p.alt>1?dirName(Math.sin(p.az*RAD),Math.cos(p.az*RAD)):'—';
+    $('#sun-rise').textContent=hhmm(rise);
+    $('#sun-set').textContent=hhmm(set);
+  }
+};
+
+/* 1.3 Гурван байрлалын гар чийдэн */
+const LAMP={
+  p:1, on:false, guessed:{}, sc:null,
+  ANS:{1:'right',2:'down',3:'left'},
+  pos(i){
+    this.p=i; this.on=false;
+    [1,2,3].forEach(k=>$('#lp-'+k).classList.toggle('on',k===i));
+    $('#lp-sw').textContent='💡 Чийдэнг асаах';
+    $('#lamp-msg').textContent=this.guessed[i]?'Энэ байрлалыг аль хэдийн шалгасан. Чийдэнг асааж дахин хараарай.':'Таамагла: '+i+'-р байрлалд сүүдэр хаашаа унах вэ?';
+    this.sc.draw();
+  },
+  toggle(){ this.on=!this.on; $('#lp-sw').textContent=this.on?'💡 Унтраах':'💡 Чийдэнг асаах'; this.sc.draw(); },
+  guess(g){
+    const right=this.ANS[this.p], ok=(g===right);
+    this.on=true; $('#lp-sw').textContent='💡 Унтраах';
+    const nm={left:'зүүн тийш',right:'баруун тийш',down:'богино, доогуур'};
+    if(ok){
+      beep('ok');
+      if(!this.guessed[this.p]){ this.guessed[this.p]=1; addStar(2); toast('Таамаглал зөв! +2⭐','good'); }
+      $('#lamp-msg').textContent='✅ Зөв! Сүүдэр '+nm[right]+' унав. Гэрлийн эсрэг тал руу!';
+    }else{
+      beep('bad');
+      $('#lamp-msg').textContent='❌ Үгүй ээ. Сүүдэр '+nm[right]+' унасан. Гэрэл байгаа талын ЭСРЭГ талд сүүдэр үүснэ.';
+      toast('Дахин хараарай','bad');
+    }
+    this.sc.draw();
+  },
+  draw(c,w,h){
+    c.fillStyle=this.on?'#0d1330':'#05070f'; c.fillRect(0,0,w,h);
+    const gy=h*.78, cx=w/2, hpx=h*.34, R=Math.min(w*.36,h*.55);
+    const ang={1:145,2:90,3:35}[this.p]*RAD;
+    const Lx=cx-Math.cos(ang)*R, Ly=gy-Math.sin(ang)*R-hpx*.15;
+    /* ширээ */
+    const tg=c.createLinearGradient(0,gy,0,h); tg.addColorStop(0,'#3b2a1a'); tg.addColorStop(1,'#241809');
+    c.fillStyle=tg; c.fillRect(0,gy,w,h-gy);
+    line(c,0,gy,w,gy,'rgba(255,255,255,.18)',2);
+    /* байрлалын тэмдэг */
+    [1,2,3].forEach(i=>{
+      const a={1:145,2:90,3:35}[i]*RAD;
+      const x=cx-Math.cos(a)*R, y=gy-Math.sin(a)*R-hpx*.15;
+      if(i!==this.p){ disc(c,x,y,13,'rgba(255,255,255,.07)'); txt(c,String(i),x,y,12,'rgba(255,255,255,.45)'); }
+    });
+    /* сүүдэр */
+    if(this.on){
+      const dx=cx-Lx, dy=gy-hpx-Ly;
+      const t=(gy-Ly)/((gy-hpx-Ly)||-1);
+      let tipx;
+      if(Math.abs(dy)<1) tipx=cx+Math.sign(dx)*w;
+      else tipx=Lx+dx*((gy-Ly)/(gy-hpx-Ly));
+      tipx=clamp(tipx,-w,2*w);
+      c.beginPath(); c.moveTo(cx-5,gy); c.lineTo(cx+5,gy);
+      c.lineTo(tipx+7,gy); c.lineTo(tipx-7,gy); c.closePath();
+      const sg=c.createLinearGradient(cx,gy,tipx,gy);
+      sg.addColorStop(0,'rgba(0,0,0,.85)'); sg.addColorStop(1,'rgba(0,0,0,.35)');
+      c.fillStyle=sg;
+      c.beginPath(); c.moveTo(cx-5,gy-2); c.lineTo(cx+5,gy-2); c.lineTo(tipx+8,gy+9); c.lineTo(tipx-8,gy+9); c.closePath(); c.fill();
+      txt(c,'сүүдэр',(cx+tipx)/2,gy+20,11,'#cbd5f5');
+      /* гэрлийн туяа */
+      c.save(); c.globalAlpha=.22;
+      const g=c.createRadialGradient(Lx,Ly,5,Lx,Ly,R*1.6);
+      g.addColorStop(0,'#ffe9a8'); g.addColorStop(1,'rgba(255,233,168,0)');
+      c.fillStyle=g; c.beginPath(); c.arc(Lx,Ly,R*1.6,0,7); c.fill(); c.restore();
+      line(c,Lx,Ly,cx,gy-hpx,'rgba(255,235,170,.6)',1.4,[5,4]);
+      line(c,Lx,Ly,tipx,gy,'rgba(255,235,170,.6)',1.4,[5,4]);
+    }
+    /* саваа */
+    c.fillStyle='#e7d7ae'; rr(c,cx-4,gy-hpx,8,hpx,3); c.fill();
+    c.fillStyle='#c9a86a'; rr(c,cx-14,gy-8,28,10,4); c.fill();
+    /* чийдэн */
+    if(this.on) glow(c,Lx,Ly,54,'rgba(255,220,130,.8)','rgba(255,220,130,0)');
+    disc(c,Lx,Ly,14,this.on?'#fff6cf':'#4a5170');
+    txt(c,'🔦',Lx,Ly,15,'#000');
+    txt(c,String(this.p),Lx,Ly-24,13,'#ffd166');
+    if(!this.on) txt(c,'Чийдэн унтраалттай — эхлээд таамагла',w/2,26,12,'#8e9ac8');
+  }
+};
+INITS.push(()=>{
+  RAY.sc =new Scene('#cv-ray', (c,w,h)=>RAY.draw(c,w,h));
+  SUN.sc =new Scene('#cv-sun', (c,w,h)=>SUN.draw(c,w,h));
+  LAMP.sc=new Scene('#cv-lamp',(c,w,h)=>LAMP.draw(c,w,h));
+});
+/* =========================================================================
+   МОДУЛЬ 2 — ӨДӨР ШӨНӨ
+   ========================================================================= */
+const DN={
+  h:9, run:false, on:true, two:false, sc:null, sky:null,
+  set(){ this.h=+$('#dn-h').value; this.upd(); },
+  upd(){ this.sc.draw(); this.sky.draw(); },
+  play(){
+    this.run=!this.run; $('#dn-play').textContent=this.run?'⏸ Дэлхийг зогсоох':'▶ Дэлхийг эргүүлэх';
+    if(this.run) this.sc.play(dt=>{ this.h=(this.h+dt*1.6)%24; $('#dn-h').value=this.h; this.sky.draw(); });
+    else this.sc.stop();
+    if(!this.run) toast('Дэлхий зогслоо: нэг тал нь мөнхийн өдөр, нөгөө тал нь мөнхийн шөнөтэй үлдэнэ');
+  },
+  lamp(){ this.on=!this.on; $('#dn-lamp').classList.toggle('on',this.on);
+    $('#dn-lamp').textContent=this.on?'☀️ Нар (чийдэн) асаалттай':'🌑 Нар (чийдэн) унтраалттай'; this.upd();
+    if(!this.on) toast('Гэрэлгүй бол хаа сайгүй харанхуй — өдөр гэж үгүй!'); },
+  cities(){ this.two=!this.two; $('#dn-city').classList.toggle('on',this.two); this.upd(); },
+  mark(){
+    const p=this.part();
+    jAdd('sky',{t:hhmm(this.h),part:p,ub:sunPos(this.h,0).alt>0?'өдөр':'шөнө'});
+    beep('ok'); toast('Ажиглалт тэмдэглэгдлээ','good');
+  },
+  part(){
+    const a=sunPos(this.h,0).alt;
+    if(a>0) return this.h<11?'Өглөө':(this.h<13.5?'Үд дунд':'Үдэш');
+    if(a>-7) return this.h<12?'Үүрийн гэгээ':'Үдшийн бүрий';
+    return 'Шөнө';
+  },
+  drawGlobe(c,w,h){
+    const cx=w*.46, cy=h*.5, R=Math.min(w,h)*.27;
+    c.fillStyle='#04060f'; c.fillRect(0,0,w,h);
+    const th=(this.h-12)*15*RAD;                                  /* УБ-ийн өнцөг */
+    /* нар */
+    if(this.on){
+      glow(c,w*1.06,cy,w*.42,'rgba(255,210,110,.5)','rgba(255,210,110,0)');
+      disc(c,w*1.06,cy,w*.11,'#ffd76b');
+      for(let i=-3;i<=3;i++){
+        const y=cy+i*R*.34;
+        line(c,w*.99,y,cx+Math.sqrt(Math.max(0,R*R-(y-cy)*(y-cy))),y,'rgba(255,225,150,.45)',1.4);
+      }
+      txt(c,'☀️ Нарны гэрэл',w-8,18,11,'#ffd166','right');
+    }
+    /* дэлхий */
+    c.save(); c.beginPath(); c.arc(cx,cy,R,0,7); c.clip();
+    c.fillStyle='#0a1230'; c.fillRect(cx-R,cy-R,2*R,2*R);
+    if(this.on){
+      const g=c.createLinearGradient(cx,0,cx+R,0);
+      g.addColorStop(0,'#1b4f86'); g.addColorStop(.35,'#2f8fd8'); g.addColorStop(1,'#63b8f0');
+      c.fillStyle=g; c.fillRect(cx,cy-R,R,2*R);
+    }
+    /* меридианууд */
+    for(let k=0;k<12;k++){
+      const a=th+k*30*RAD;
+      line(c,cx,cy,cx+Math.cos(a)*R,cy-Math.sin(a)*R,'rgba(255,255,255,.10)',1);
+    }
+    c.beginPath(); c.arc(cx,cy,R*.55,0,7); c.strokeStyle='rgba(255,255,255,.10)'; c.stroke();
+    c.restore();
+    c.beginPath(); c.arc(cx,cy,R,0,7); c.strokeStyle='rgba(255,255,255,.35)'; c.lineWidth=2; c.stroke();
+    if(this.on) line(c,cx,cy-R,cx,cy+R,'rgba(255,255,255,.5)',1.5,[6,5]);   /* заагийн шугам */
+
+    /* хотууд */
+    const put=(ang,col,name,hh2)=>{
+      const x=cx+Math.cos(ang)*R, y=cy-Math.sin(ang)*R;
+      disc(c,x,y,6,col); disc(c,x,y,2.5,'#04060f');
+      const dx=Math.cos(ang), dy=-Math.sin(ang);
+      const al=Math.abs(dx)<.4?'center':(dx>0?'left':'right');
+      const tx=clamp(x+dx*20, al==='left'?0:52, al==='right'?w:w-52);
+      txt(c,name,tx,clamp(y+dy*20,14,h-30),10.5,col,al);
+      txt(c,hh2,tx,clamp(y+dy*20,14,h-30)+14,11,'#e9edff',al,700);
+    };
+    put(th,'#ffd166','⛺ Улаанбаатар',hhmm(this.h));
+    if(this.two) put(th-120*RAD,'#f472b6','🎡 Лондон',hhmm(this.h-8));
+    /* туйл */
+    disc(c,cx,cy,3.5,'#fff'); txt(c,'Хойд туйл',cx,cy-12,9,'#a7b2dd');
+    /* эргэлтийн сум */
+    c.beginPath(); c.arc(cx,cy,R*1.16,-.9*Math.PI,-.35*Math.PI); c.strokeStyle='rgba(167,139,250,.8)'; c.lineWidth=2.5; c.stroke();
+    const ea=-.35*Math.PI, ex=cx+Math.cos(ea)*R*1.16, ey=cy+Math.sin(ea)*R*1.16;
+    c.beginPath(); c.moveTo(ex,ey); c.lineTo(ex-9,ey-8); c.lineTo(ex+2,ey-11); c.closePath(); c.fillStyle='#a78bfa'; c.fill();
+    txt(c,'эргэлт',cx-R*.9,cy-R*1.12,10,'#a78bfa');
+    /* шошго */
+    if(this.on){
+      txt(c,'ӨДӨР',cx+R*.55,cy-R*.75,12,'rgba(255,255,255,.9)',null,800);
+      txt(c,'ШӨНӨ',cx-R*.55,cy-R*.75,12,'rgba(255,255,255,.55)',null,800);
+      txt(c,'нар мандах',cx,cy+R+16,10,'#ffb877');
+      txt(c,'нар жаргах',cx,cy-R-14,10,'#ffb877');
+    }else{
+      txt(c,'Гэрэл байхгүй → хаа сайгүй ХАРАНХУЙ',cx,cy+R+22,12,'#fb7185');
+    }
+    /* уншилтууд */
+    const alt=sunPos(this.h,0).alt;
+    $('#dn-t').textContent=hhmm(this.h);
+    $('#dn-ub').textContent=hhmm(this.h)+' · '+(this.on?(alt>0?'өдөр ☀️':'шөнө 🌙'):'харанхуй');
+    $('#dn-part').textContent=this.on?this.part():'—';
+    $('#dn-ang').textContent=Math.round(((this.h*15)%360))+'°';
+    const la=sunPos(this.h-8,0,51.5).alt;
+    $('#dn-lon').textContent=this.two?(hhmm(this.h-8)+' · '+(la>0?'өдөр':'шөнө')):'—';
+  },
+  drawSky(c,w,h){
+    const hor=h*.62, alt=this.on?sunPos(this.h,0).alt:-30;
+    paintSky(c,w,h,hor,alt);
+    const gg=c.createLinearGradient(0,hor,0,h);
+    gg.addColorStop(0,alt>0?'#4c6b3d':'#1a2336'); gg.addColorStop(1,'#141c2e');
+    c.fillStyle=gg; c.fillRect(0,hor,w,h-hor);
+    /* нар / сар */
+    if(this.on&&alt>-6){
+      const az=sunPos(this.h,0).az;
+      const sx=w/2+Math.sin(az*RAD)*Math.cos(alt*RAD)*w*.44;
+      const sy=hor-Math.sin(alt*RAD)*hor*.8;
+      glow(c,sx,sy,40,'rgba(255,220,120,.8)','rgba(255,190,80,0)'); disc(c,sx,sy,13,'#fff3c4');
+    }
+    if(this.on&&alt<-6){ disc(c,w*.72,h*.2,13,'#dbe7ff'); disc(c,w*.75,h*.185,11,mix('#0b1234','#0e1638',.4)); }
+    /* гэр ба хүн */
+    const gx=w*.5, gy=hor+h*.10;
+    c.beginPath(); c.moveTo(gx-38,gy); c.lineTo(gx-30,gy-26); c.lineTo(gx+30,gy-26); c.lineTo(gx+38,gy); c.closePath();
+    c.fillStyle=alt>0?'#e8eefc':'#8e97b8'; c.fill();
+    c.fillStyle=alt>0?'#cbd5f5':'#6d7699'; c.fillRect(gx-30,gy-26,60,-14);
+    c.beginPath(); c.moveTo(gx-34,gy-40); c.lineTo(gx,gy-56); c.lineTo(gx+34,gy-40); c.closePath();
+    c.fillStyle=alt>0?'#f4f7ff':'#98a1c2'; c.fill();
+    /* шошго */
+    rr(c,8,h-36,140,28,9); c.fillStyle='rgba(5,8,24,.65)'; c.fill();
+    txt(c,(this.on?this.part():'Харанхуй')+' · '+hhmm(this.h),78,h-22,12,'#ffd166');
+    if(this.on&&alt>0) txt(c,'Нар '+alt.toFixed(0)+'° өндөрт',w-12,h-22,11,'#cbd5f5','right');
+    else if(this.on) txt(c,'Нар хаяанаас доор',w-12,h-22,11,'#cbd5f5','right');
+  }
+};
+INITS.push(()=>{
+  DN.sc =new Scene('#cv-globe',(c,w,h)=>DN.drawGlobe(c,w,h));
+  DN.sky=new Scene('#cv-sky2',(c,w,h)=>DN.drawSky(c,w,h));
+  /* глобусыг чирж эргүүлэх */
+  const cv=DN.sc.cvs; let drag=false,last=0;
+  const ang=e=>{ const r=cv.getBoundingClientRect(); return Math.atan2(-(e.clientY-r.top-r.height*.5),(e.clientX-r.left-r.width*.47)); };
+  cv.addEventListener('pointerdown',e=>{ drag=true; last=ang(e); cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove',e=>{
+    if(!drag) return;
+    const a=ang(e); let d=(a-last)*DEG; last=a;
+    if(d>180) d-=360; if(d<-180) d+=360;
+    DN.h=(DN.h+d/15+24)%24; $('#dn-h').value=DN.h; DN.upd();
+  });
+  cv.addEventListener('pointerup',()=>drag=false);
+  cv.addEventListener('pointercancel',()=>drag=false);
+});
+
+/* =========================================================================
+   МОДУЛЬ 3 — УЛИРАЛ
+   ========================================================================= */
+const SEA={
+  d:173, tilt:23.4, ang:null, run:false, orb:null, beam:null, chart:null,
+  set(){ this.d=+$('#or-d').value; this.tilt=+$('#or-tl').value; this.ang=null; this.upd(); },
+  jump(d){ this.d=d; $('#or-d').value=d; this.ang=null; this.upd(); },
+  /* Туяаны хэсэг: огноогоор автоматаар (ang=null) эсвэл гараар тохируулж болно */
+  beamNoon(){ return this.ang===null ? Math.max(90-LAT+decl(this.d,this.tilt),2) : this.ang; },
+  beamAng(){ this.ang=+$('#bm-ang').value; this.beam.draw(); this.info(); },
+  beamSet(a){ this.ang=a; $('#bm-ang').value=a; this.beam.draw(); this.info(); beep('ok'); },
+  reset(){ this.tilt=23.4; $('#or-tl').value=23.4; this.upd(); toast('Жинхэнэ налуу сэргээгдлээ: 23.4°'); },
+  play(){
+    this.run=!this.run; $('#or-play').textContent=this.run?'⏸ Зогсоох':'▶ Жилийг гүйлгэх';
+    if(this.run) this.orb.play(dt=>{ this.d+=dt*40; if(this.d>365) this.d-=364; $('#or-d').value=this.d; this.beam.draw(); this.chart.draw(); this.info(); });
+    else this.orb.stop();
+  },
+  ssn(){
+    const m=md(this.d).m;
+    return m>=3&&m<=5?'Хавар 🌱':m>=6&&m<=8?'Зун ☀️':m>=9&&m<=11?'Намар 🍂':'Өвөл ❄️';
+  },
+  info(){
+    const dec=decl(this.d,this.tilt), dl=dayLength(dec), noon=90-LAT+dec;
+    const dist=149.6*(1-0.0167*Math.cos(2*Math.PI*(this.d-4)/365.25));
+    $('#or-date').textContent=md(this.d).s;
+    $('#or-tilt').textContent=this.tilt.toFixed(1)+'°';
+    $('#or-ssn').textContent=this.ssn();
+    $('#or-dl').textContent=Math.floor(dl)+' ц '+Math.round((dl%1)*60)+' м';
+    $('#or-alt').textContent=noon.toFixed(0)+'°';
+    $('#or-dist').textContent=dist.toFixed(1)+' сая км';
+    /* туяаны хэсэг */
+    const nb=this.beamNoon();
+    $('#bm-a').textContent=nb.toFixed(0)+'°';
+    $('#bm-lab').textContent=nb.toFixed(0)+'°';
+    $('#bm-ang').value=Math.round(nb);
+    const sp=1/Math.max(Math.sin(Math.max(nb,1)*RAD),.02);
+    $('#bm-s').textContent=sp.toFixed(2)+' дахин тарсан';
+    $('#bm-e').textContent=Math.round(Math.max(Math.sin(Math.max(nb,0)*RAD),0)*100)+'%';
+  },
+  upd(){ this.orb.draw(); this.beam.draw(); this.chart.draw(); this.info(); },
+  drawOrbit(c,w,h){
+    const cx=w*.5, cy=h*.52, rx=Math.min(w*.38,h*.78), ry=rx*.34;
+    c.fillStyle='#05070f'; c.fillRect(0,0,w,h);
+    /* тойрог зам */
+    c.save(); c.beginPath(); c.ellipse(cx,cy,rx,ry,0,0,7);
+    c.strokeStyle='rgba(255,255,255,.18)'; c.lineWidth=1.5; c.setLineDash([6,6]); c.stroke(); c.restore();
+    /* нар */
+    glow(c,cx,cy,rx*.5,'rgba(255,200,80,.5)','rgba(255,200,80,0)');
+    disc(c,cx,cy,Math.min(w,h)*.07,'#ffd76b'); txt(c,'НАР',cx,cy,11,'#7a4a00',null,800);
+    /* улирлын тэмдэг · дэлхий цагийн зүүний ЭСРЭГ эргэнэ (хойд туйлын дээрээс харав) */
+    const psi=d=>(180+(d-173)*360/365.25)*RAD;
+    const pos=d=>[cx+Math.cos(psi(d))*rx, cy-Math.sin(psi(d))*ry];
+    [[81,'3/22','#7ee08a'],[173,'6/22','#ffd166'],[265,'9/22','#f0a86a'],[356,'12/22','#9fd8ff']].forEach(s=>{
+      const p=pos(s[0]);
+      disc(c,p[0],p[1],3,'rgba(255,255,255,.35)');
+      txt(c,s[1],p[0],p[1]+(p[1]<cy?-14:16),10,s[2]);
+    });
+    /* эргэх чиглэл: цагийн зүүний ЭСРЭГ */
+    [120,300].forEach((deg,i)=>{
+      const t=deg*RAD;
+      const ax=cx+Math.cos(t)*rx, ay=cy-Math.sin(t)*ry;
+      const n=Math.hypot(-Math.sin(t)*rx,-Math.cos(t)*ry)||1;
+      const ux=-Math.sin(t)*rx/n, uy=-Math.cos(t)*ry/n;
+      c.beginPath();
+      c.moveTo(ax+ux*10,ay+uy*10);
+      c.lineTo(ax-ux*5-uy*6,ay-uy*5+ux*6);
+      c.lineTo(ax-ux*5+uy*6,ay-uy*5-ux*6);
+      c.closePath(); c.fillStyle='rgba(167,139,250,.95)'; c.fill();
+      if(i===0) txt(c,'⟲ эргэх чиглэл',ax,ay-16,10,'#a78bfa');
+    });
+    /* дэлхий */
+    const P=pos(this.d), rE=Math.min(w,h)*.085;
+    const toSun=Math.atan2(cy-P[1],cx-P[0]);
+    c.save(); c.beginPath(); c.arc(P[0],P[1],rE,0,7); c.clip();
+    c.fillStyle='#0c1738'; c.fillRect(P[0]-rE,P[1]-rE,rE*2,rE*2);
+    c.save(); c.translate(P[0],P[1]); c.rotate(toSun);
+    const g=c.createLinearGradient(0,0,rE,0); g.addColorStop(0,'#2f8fd8'); g.addColorStop(1,'#7ec8ff');
+    c.fillStyle=g; c.fillRect(0,-rE,rE,rE*2); c.restore();
+    /* хагас бөмбөрцгийн зааг (экватор) */
+    c.save(); c.translate(P[0],P[1]); c.rotate(this.tilt*RAD);
+    c.beginPath(); c.moveTo(-rE,0); c.lineTo(rE,0); c.strokeStyle='rgba(255,255,255,.45)'; c.lineWidth=1.2; c.stroke();
+    c.restore();
+    c.restore();
+    c.beginPath(); c.arc(P[0],P[1],rE,0,7); c.strokeStyle='rgba(255,255,255,.4)'; c.lineWidth=1.5; c.stroke();
+    /* тэнхлэг */
+    c.save(); c.translate(P[0],P[1]); c.rotate(this.tilt*RAD);
+    line(c,0,-rE*1.5,0,rE*1.5,'#fb7185',2.4);
+    txt(c,'Х',0,-rE*1.5-8,11,'#fb7185');
+    txt(c,'Ө',0,rE*1.5+9,11,'#9fd8ff');
+    c.restore();
+
+    /* ===== Монгол улс — ойролцоогоор 48° хойд өргөрөгт ===== */
+    const ct=Math.cos(this.tilt*RAD), st=Math.sin(this.tilt*RAD);
+    const latM=48*RAD, lxM=Math.cos(latM)*rE*.62, lyM=-Math.sin(latM)*rE*.99;
+    const mx=P[0]+lxM*ct-lyM*st, my=P[1]+lxM*st+lyM*ct;
+    /* 48° өргөргийн нум */
+    c.save(); c.translate(P[0],P[1]); c.rotate(this.tilt*RAD);
+    c.beginPath(); c.ellipse(0,lyM,Math.cos(latM)*rE,Math.cos(latM)*rE*.3,0,0,Math.PI);
+    c.strokeStyle='rgba(255,255,255,.30)'; c.lineWidth=1; c.stroke(); c.restore();
+    /* тэмдэглэгээ */
+    disc(c,mx,my,5,'#fb7185'); disc(c,mx,my,2,'#fff');
+    let sgn=P[0]<=cx?-1:1, tx=mx+sgn*56;
+    if(tx<104){ sgn=1; tx=mx+56; } else if(tx>w-104){ sgn=-1; tx=mx-56; }
+    const ty=my-rE*.42;
+    const ddx=mx-tx, ddy=my-ty, dl=Math.hypot(ddx,ddy)||1, ux=ddx/dl, uy=ddy/dl;
+    const hx=mx-ux*9, hy=my-uy*9;
+    line(c,tx+ux*4,ty+uy*4,hx,hy,'#fb7185',1.6);
+    c.beginPath(); c.moveTo(mx-ux*2,my-uy*2);
+    c.lineTo(hx-uy*4.5,hy+ux*4.5); c.lineTo(hx+uy*4.5,hy-ux*4.5); c.closePath();
+    c.fillStyle='#fb7185'; c.fill();
+    txt(c,'📍 Монгол улс',tx,ty-7,11,'#ffd166',sgn<0?'right':'left',800);
+    txt(c,'≈48° хойд өргөрөг',tx,ty+7,9.5,'#a7b2dd',sgn<0?'right':'left');
+    /* туяа */
+    for(let i=-2;i<=2;i++){
+      const a=toSun+Math.PI, ox=-Math.sin(a)*i*rE*.5, oy=Math.cos(a)*i*rE*.5;
+      line(c,cx-Math.cos(a)*Math.min(w,h)*.07+ox,cy-Math.sin(a)*Math.min(w,h)*.07+oy,P[0]-Math.cos(toSun)*0+ox,P[1]-Math.sin(toSun)*0+oy,'rgba(255,220,140,.30)',1.2);
+    }
+    /* тайлбар */
+    const dec=decl(this.d,this.tilt);
+    const lbl = dec>4?'Хойд хагас НАР РУУ хазайсан → Монголд ЗУН'
+              : dec<-4?'Хойд хагас нарнаас ХАЗАЙСАН → Монголд ӨВӨЛ'
+              : 'Хоёр хагас ижил гэрэлтэй → өдөр шөнө тэнцэнэ';
+    rr(c,10,h-38,w-20,28,9); c.fillStyle='rgba(5,8,24,.75)'; c.fill();
+    txt(c,lbl,w/2,h-24,Math.min(13,w/34),dec>4?'#ffd166':dec<-4?'#9fd8ff':'#7ee08a');
+    txt(c,md(this.d).s,P[0],P[1]-rE-12,11,'#fff');
+    txt(c,'Тэнхлэг үргэлж нэг зүг рүү чиглэсэн хэвээр',w/2,16,11,'#8e9ac8');
+  },
+  drawBeam(c,w,h){
+    c.fillStyle='#05070f'; c.fillRect(0,0,w,h);
+    const gy=h*.80, noon=Math.max(this.beamNoon(),3);
+    const panel=Math.min(w*.16,120);              /* баруун талын багана хэсэг */
+    const stage=w-panel;                          /* туяа зурагдах талбай */
+    const bw=clamp(stage*.13,34,74);              /* туяаны өргөн */
+    /* газар */
+    const gg=c.createLinearGradient(0,gy,0,h);
+    gg.addColorStop(0,'#3c5a30'); gg.addColorStop(1,'#22331b');
+    c.fillStyle=gg; c.fillRect(0,gy,w,h-gy);
+    line(c,0,gy,w,gy,'rgba(255,255,255,.25)',2);
+    const a=noon*RAD, dx=Math.cos(a), dy=-Math.sin(a);
+    const foot=Math.min(bw/Math.sin(a), stage*.72);
+    const cx=stage*.46, L=Math.hypot(w,h);
+    const x1=cx-foot/2, x2=cx+foot/2;
+    /* туяа */
+    c.save(); c.beginPath(); c.rect(0,0,stage,h); c.clip();
+    c.beginPath();
+    c.moveTo(x1,gy); c.lineTo(x1+dx*L,gy+dy*L); c.lineTo(x2+dx*L,gy+dy*L); c.lineTo(x2,gy); c.closePath();
+    const g=c.createLinearGradient(cx+dx*L*.5,gy+dy*L*.5,cx,gy);
+    g.addColorStop(0,'rgba(255,225,150,.42)'); g.addColorStop(1,'rgba(255,225,150,.14)');
+    c.fillStyle=g; c.fill();
+    line(c,x1,gy,x1+dx*L,gy+dy*L,'rgba(255,235,180,.5)',1.2);
+    line(c,x2,gy,x2+dx*L,gy+dy*L,'rgba(255,235,180,.5)',1.2);
+    /* туяаны өргөн (перпендикуляр зурвас) */
+    const t=Math.min(L*.5,(h*.62)/Math.max(Math.sin(a),.25));
+    const mx=cx+dx*t, my=gy+dy*t;
+    line(c,mx-bw/2*Math.sin(a),my-bw/2*Math.cos(a),mx+bw/2*Math.sin(a),my+bw/2*Math.cos(a),'#fff',2.4);
+    txt(c,'ижил өргөн',clamp(mx,54,stage-54),my-14,10,'#fff');
+    c.restore();
+    /* туссан талбай */
+    c.fillStyle='rgba(255,209,102,.9)'; c.fillRect(x1,gy-4,foot,8);
+    line(c,x1,gy+18,x2,gy+18,'#ffd166',2);
+    line(c,x1,gy+13,x1,gy+23,'#ffd166',2); line(c,x2,gy+13,x2,gy+23,'#ffd166',2);
+    txt(c,'гэрэл тарсан талбай',clamp(cx,80,stage-80),gy+34,11,'#ffd166');
+    /* өнцөг */
+    c.beginPath(); c.arc(cx,gy,44,-a,0); c.strokeStyle='rgba(255,255,255,.5)'; c.lineWidth=1.5; c.stroke();
+    txt(c,noon.toFixed(0)+'°',cx+58,gy-18,13,'#fff');
+    /* эрчмийн багана */
+    const e=Math.sin(a), bx=stage+panel/2;
+    rr(c,stage+6,8,panel-12,h-16,12); c.fillStyle='rgba(255,255,255,.04)'; c.fill();
+    txt(c,'Дулаан',bx,h*.11,11,'#a7b2dd');
+    rr(c,bx-19,h*.18,38,h*.56,9); c.fillStyle='rgba(255,255,255,.08)'; c.fill();
+    rr(c,bx-19,h*.18+h*.56*(1-e),38,h*.56*e,9);
+    c.fillStyle=e>.7?'#fb7185':e>.4?'#ffd166':'#9fd8ff'; c.fill();
+    txt(c,Math.round(e*100)+'%',bx,h*.79,13,'#fff',null,800);
+    txt(c,e>.7?'халуун':e>.4?'дунд':'хүйтэн',bx,h*.87,10,'#a7b2dd');
+    /* толгой */
+    txt(c,'Үд дундын нар · '+(this.ang===null?md(this.d).s:'гараар тохируулсан'),cx,20,12,'#e9edff');
+  },
+  drawChart(c,w,h){
+    c.fillStyle='#070b1c'; c.fillRect(0,0,w,h);
+    const L=42,R=12,T=18,B=30, cw=w-L-R, ch=h-T-B;
+    /* тор */
+    for(let hh2=0;hh2<=24;hh2+=4){
+      const y=T+ch*(1-hh2/24);
+      line(c,L,y,w-R,y,'rgba(255,255,255,.08)',1);
+      txt(c,hh2+'ц',L-6,y,9,'#6f7cab','right');
+    }
+    let acc=0;
+    for(let m=0;m<12;m++){
+      const x=L+cw*acc/365;
+      line(c,x,T,x,T+ch,'rgba(255,255,255,.06)',1);
+      txt(c,String(m+1),x+cw*MON[m]/365/2,h-12,9,'#6f7cab');
+      acc+=MON[m];
+    }
+    line(c,L,T+ch*.5,w-R,T+ch*.5,'rgba(255,255,255,.22)',1,[4,4]);
+    txt(c,'12 цаг',w-R-4,T+ch*.5-8,9,'#8e9ac8','right');
+    /* муруй */
+    c.beginPath();
+    for(let d=1;d<=365;d++){
+      const y=T+ch*(1-dayLength(decl(d,this.tilt))/24), x=L+cw*(d-1)/364;
+      d===1?c.moveTo(x,y):c.lineTo(x,y);
+    }
+    c.strokeStyle='#ffd166'; c.lineWidth=2.4; c.stroke();
+    /* одоогийн цэг */
+    const x=L+cw*(this.d-1)/364, y=T+ch*(1-dayLength(decl(this.d,this.tilt))/24);
+    line(c,x,T,x,T+ch,'rgba(251,113,133,.5)',1.4,[4,4]);
+    disc(c,x,y,5,'#fb7185'); disc(c,x,y,2,'#fff');
+    txt(c,'Өдрийн урт (Улаанбаатар) · налуу '+this.tilt.toFixed(1)+'°',w/2,10,10,'#a7b2dd');
+  }
+};
+INITS.push(()=>{
+  SEA.orb  =new Scene('#cv-orbit',(c,w,h)=>SEA.drawOrbit(c,w,h));
+  SEA.beam =new Scene('#cv-beam', (c,w,h)=>SEA.drawBeam(c,w,h));
+  SEA.chart=new Scene('#cv-dayl', (c,w,h)=>SEA.drawChart(c,w,h));
+  SEA.info();
+});
+/* =========================================================================
+   МОДУЛЬ 4 — САР
+   ========================================================================= */
+/* Сарны хэлбэрийг зурах (frac=гэрэлтсэн хувь, rightLit=баруун тал нь гэрэлтэй эсэх) */
+function drawPhase(c,cx,cy,R,frac,rightLit,lit,dark){
+  frac=clamp(frac,0,1);
+  disc(c,cx,cy,R,dark||'#1a2140');
+  if(frac<=.004) return;
+  if(frac>=.996){ disc(c,cx,cy,R,lit||'#f2f6ff'); return; }
+  const a=Math.abs(2*frac-1)*R, gib=frac>.5;
+  c.save(); c.beginPath();
+  if(rightLit){
+    c.arc(cx,cy,R,-Math.PI/2,Math.PI/2,false);
+    c.ellipse(cx,cy,a,R,0,Math.PI/2,-Math.PI/2,!gib);
+  }else{
+    c.arc(cx,cy,R,Math.PI/2,-Math.PI/2,false);
+    c.ellipse(cx,cy,a,R,0,-Math.PI/2,Math.PI/2,!gib);
+  }
+  c.closePath(); c.fillStyle=lit||'#f2f6ff'; c.fill(); c.restore();
+}
+function moonTexture(c,cx,cy,R){                       /* сарны толбо */
+  c.save(); c.beginPath(); c.arc(cx,cy,R,0,7); c.clip(); c.globalAlpha=.13; c.fillStyle='#5b6a99';
+  [[-.32,-.28,.24],[.18,-.36,.15],[-.12,.3,.2],[.34,.22,.13],[.05,-.05,.17],[-.45,.05,.1]]
+    .forEach(m=>{ c.beginPath(); c.arc(cx+m[0]*R,cy+m[1]*R,m[2]*R,0,7); c.fill(); });
+  c.restore();
+}
+const PHN=[
+  [0.7,'Шинэ сар 🌑'],[6.4,'Өсөх хавирган сар 🌒'],[8.4,'Тэн хагас — эхний улирал 🌓'],
+  [13.8,'Өсөх гүдгэр сар 🌔'],[15.8,'Тэргэл сар 🌕'],[21.1,'Хорогдох гүдгэр сар 🌖'],
+  [23.1,'Тэн хагас — сүүлийн улирал 🌗'],[28.9,'Хорогдох хавирган сар 🌘'],[30,'Шинэ сар 🌑']
+];
+function phaseName(d){ for(const p of PHN){ if(d<p[0]) return p[1]; } return 'Шинэ сар 🌑'; }
+
+/* 4.1 Бөмбөг ба гар чийдэн */
+const BALL={
+  darkRoom:false, on:false, a:0, sc:null,
+  dark(){ this.darkRoom=!this.darkRoom; $('#bl-dark').classList.toggle('on',this.darkRoom);
+    $('#bl-dark').textContent=this.darkRoom?'💡 Гэрлээ асаах':'🌑 Өрөөг харанхуйлах'; this.upd(); },
+  lamp(){ this.on=!this.on; $('#bl-lamp').classList.toggle('on',this.on);
+    $('#bl-lamp').textContent=this.on?'🔦 Гар чийдэн унтраах':'🔦 Гар чийдэн асаах'; this.upd(); },
+  set(){ this.a=+$('#bl-a').value; this.upd(); },
+  upd(){
+    this.sc.draw();
+    const m=$('#bl-msg');
+    if(!this.darkRoom) m.textContent='Өрөө гэрэлтэй: бөмбөг ердийн байдлаар харагдаж байна. Одоо «🌑 Өрөөг харанхуйлах» товчийг дар.';
+    else if(!this.on){ m.textContent='❗ Харанхуй өрөөнд бөмбөг ОГТ ХАРАГДАХГҮЙ байна. Яагаад? — Бөмбөг өөрөө гэрэл гаргадаггүй!';
+      if(!ST.done['ballExp']){ ST.done['ballExp']=1; addStar(2); save(); toast('Чухал нээлт! +2⭐','good'); } }
+    else m.textContent='✅ Чийдэн асаахад бөмбөгийн гэрэл тусаж буй тал нь л харагдаж байна. Яг сар ийм байдлаар харагддаг. Чийдэнгийн зүгийг өөрчилж хэлбэрийг ажигла!';
+  },
+  draw(c,w,h){
+    const cx=w*.5, cy=h*.42, R=Math.min(w,h)*.18, gy=h*.86;
+    const ar=this.a*RAD;
+    const lx=cx+Math.sin(ar)*R*2.7, ly=cy+Math.cos(ar)*R*1.8;    /* ойр ⇄ хол гүн */
+    const front=Math.cos(ar)>0, lr=13+4*Math.cos(ar);
+    /* өрөө */
+    if(this.darkRoom){ c.fillStyle='#03040a'; c.fillRect(0,0,w,h); }
+    else{ const g=c.createLinearGradient(0,0,0,h); g.addColorStop(0,'#2b3560'); g.addColorStop(1,'#1a2140'); c.fillStyle=g; c.fillRect(0,0,w,h); }
+    c.fillStyle=this.darkRoom?'#0a0c16':'#4a3a24'; c.fillRect(0,gy,w,h-gy);
+    const drawLamp=()=>{
+      if(this.darkRoom&&this.on){
+        glow(c,lx,ly,R*2.4,'rgba(255,225,150,.32)','rgba(255,225,150,0)');
+        c.save(); c.globalAlpha=.22; c.beginPath(); c.moveTo(lx,ly);
+        const px=(cy-ly), py=-(cx-lx), n=Math.hypot(px,py)||1;
+        c.lineTo(cx+px/n*R*1.3,cy+py/n*R*1.3); c.lineTo(cx-px/n*R*1.3,cy-py/n*R*1.3);
+        c.closePath(); c.fillStyle='#ffe9a8'; c.fill(); c.restore();
+      }
+      if(!this.darkRoom||this.on){ disc(c,lx,ly,lr,this.on?'#fff6cf':'#59617f'); txt(c,'🔦',lx,ly,lr,'#000'); }
+      txt(c,front?'чийдэн наана (бидний зүгээс)':'чийдэн цаана (бөмбөгний ард)',lx,ly+lr+13,10,'#8e9ac8');
+    };
+    const drawBall=()=>{
+      if(!this.darkRoom){
+        const g=c.createRadialGradient(cx-R*.3,cy-R*.3,R*.1,cx,cy,R);
+        g.addColorStop(0,'#f4f7ff'); g.addColorStop(1,'#9aa6cc');
+        disc(c,cx,cy,R,'#c9d3ee'); c.save(); c.globalAlpha=.55; disc(c,cx,cy,R,g); c.restore();
+        moonTexture(c,cx,cy,R);
+        txt(c,'бөмбөг = сар',cx,cy-R-16,12,'#cbd5f5');
+      }else if(this.on){
+        const frac=(1+Math.cos(ar))/2, rightLit=Math.sin(ar)>0;
+        drawPhase(c,cx,cy,R,frac,rightLit,'#f2f6ff','#080b18');
+        moonTexture(c,cx,cy,R);
+        txt(c,'гэрэлтсэн хэсэг: '+Math.round(frac*100)+'%',cx,cy+R+20,12,'#ffd166');
+      }else{
+        c.save(); c.globalAlpha=.09; disc(c,cx,cy,R,'#7f8cb8'); c.restore();
+        txt(c,'... юу ч харагдахгүй байна ...',cx,cy,13,'#454d6e');
+      }
+    };
+    if(front){ drawBall(); drawLamp(); } else { drawLamp(); drawBall(); }
+    txt(c,this.darkRoom?'🌑 Харанхуй өрөө':'💡 Гэрэлтэй өрөө',w-12,18,11,'#8e9ac8','right');
+    txt(c,'👁 Бид эндээс харж байна',cx,h-10,11,'#6f7cab');
+  }
+};
+
+/* 4.2 Сарны мөчлөг */
+const MOON={
+  d:0, run:false, orb:null, ph:null, shots:[],
+  set(){ this.d=+$('#mn-t').value; this.upd(); },
+  jump(d){ this.d=d; $('#mn-t').value=d; this.upd(); },
+  play(){
+    this.run=!this.run; $('#mn-play').textContent=this.run?'⏸ Зогсоох':'▶ Сарыг гүйлгэх';
+    if(this.run) this.orb.play(dt=>{ this.d=(this.d+dt*3)%29.53; $('#mn-t').value=this.d; this.ph.draw(); this.info(); });
+    else this.orb.stop();
+  },
+  frac(){ return (1-Math.cos(2*Math.PI*this.d/29.53))/2; },
+  info(){
+    const f=this.frac(), wax=this.d<14.77;
+    $('#mn-d').textContent=this.d.toFixed(1);
+    $('#mn-nm').textContent=phaseName(this.d);
+    $('#mn-pc').textContent=Math.round(f*100)+'%';
+    $('#mn-side').textContent=f<.02?'—':(wax?'баруун тал':'зүүн тал');
+    const d=this.d;
+    $('#mn-see').textContent = d<2||d>28 ? 'Өдөр нартай хамт — харагдахгүй'
+      : d<11 ? 'Үдээс хойш мандаж, орой сайн харагдана'
+      : d<18 ? 'Нар жаргах үед мандаж, шөнөжин харагдана'
+      : 'Шөнө дунд мандаж, өглөө харагдана';
+  },
+  upd(){ this.orb.draw(); this.ph.draw(); this.info(); },
+  drawOrb(c,w,h){
+    const cx=w*.56, cy=h*.5, Rr=Math.min(w,h)*.33;
+    c.fillStyle='#03060f'; c.fillRect(0,0,w,h);
+    /* нарны туяа зүүн талаас */
+    for(let i=0;i<7;i++){
+      const y=h*(.1+i*.13);
+      line(c,0,y,w*.2,y,'rgba(255,220,140,.5)',2);
+      c.beginPath(); c.moveTo(w*.2,y); c.lineTo(w*.2-7,y-4); c.lineTo(w*.2-7,y+4); c.closePath();
+      c.fillStyle='rgba(255,220,140,.5)'; c.fill();
+    }
+    txt(c,'☀️ нарны гэрэл',w*.02,h*.96,11,'#ffd166','left');
+    /* тойрог зам */
+    c.save(); c.beginPath(); c.arc(cx,cy,Rr,0,7); c.setLineDash([5,6]);
+    c.strokeStyle='rgba(255,255,255,.18)'; c.lineWidth=1.3; c.stroke(); c.restore();
+    /* дэлхий */
+    const rE=Math.min(w,h)*.1;
+    c.save(); c.beginPath(); c.arc(cx,cy,rE,0,7); c.clip();
+    c.fillStyle='#0b1636'; c.fillRect(cx-rE,cy-rE,rE*2,rE*2);
+    const g=c.createLinearGradient(cx-rE,0,cx,0); g.addColorStop(0,'#63b8f0'); g.addColorStop(1,'#1b4f86');
+    c.fillStyle=g; c.fillRect(cx-rE,cy-rE,rE,rE*2); c.restore();
+    c.beginPath(); c.arc(cx,cy,rE,0,7); c.strokeStyle='rgba(255,255,255,.35)'; c.stroke();
+    txt(c,'Дэлхий',cx,cy+rE+13,10,'#9fd8ff');
+    /* сар */
+    const A=(180+360*this.d/29.53)*RAD;
+    const mx=cx+Math.cos(A)*Rr, my=cy-Math.sin(A)*Rr, rM=Math.min(w,h)*.048;
+    /* сарны гэрэлтэй тал — нар руу (зүүн тийш) */
+    disc(c,mx,my,rM,'#20263f');
+    c.save(); c.beginPath(); c.arc(mx,my,rM,Math.PI/2,-Math.PI/2,false); c.closePath();
+    c.fillStyle='#f2f6ff'; c.fill(); c.restore();
+    c.beginPath(); c.arc(mx,my,rM,0,7); c.strokeStyle='rgba(255,255,255,.3)'; c.stroke();
+    /* харах шугам */
+    line(c,cx,cy,mx,my,'rgba(167,139,250,.55)',1.4,[4,4]);
+    txt(c,'Сар',mx,my-rM-10,10,'#dbe7ff');
+    txt(c,this.d.toFixed(1)+' дэх хоног',w/2,h-14,11,'#8e9ac8');
+    /* 4 үндсэн байрлал */
+    [[0,'шинэ'],[7.4,'хагас'],[14.77,'тэргэл'],[22.1,'хагас']].forEach(p=>{
+      const a=(180+360*p[0]/29.53)*RAD;
+      disc(c,cx+Math.cos(a)*Rr,cy-Math.sin(a)*Rr,2.5,'rgba(255,255,255,.25)');
+    });
+  },
+  drawPh(c,w,h){
+    const hor=h*.86;
+    const g=c.createLinearGradient(0,0,0,hor);
+    g.addColorStop(0,'#050818'); g.addColorStop(1,'#141d47');
+    c.fillStyle=g; c.fillRect(0,0,w,h);
+    for(let i=0;i<44;i++){ const x=((i*137.5)%100)/100*w, y=((i*61.7)%100)/100*hor; disc(c,x,y,i%5?1:1.5,'rgba(255,255,255,.5)'); }
+    c.fillStyle='#0a0f22'; c.fillRect(0,hor,w,h-hor);
+    c.beginPath(); c.moveTo(0,hor);
+    for(let x=0;x<=w;x+=w/6) c.lineTo(x,hor-8-7*Math.sin(x*.02));
+    c.lineTo(w,hor); c.closePath(); c.fillStyle='#080d1d'; c.fill();
+    const cx=w*.5, cy=h*.42, R=Math.min(w,h)*.27, f=this.frac(), wax=this.d<14.77;
+    if(f>.02) glow(c,cx,cy,R*1.9,'rgba(200,220,255,'+(.10+f*.16)+')','rgba(200,220,255,0)');
+    drawPhase(c,cx,cy,R,f,wax,'#f4f7ff','#161c36');
+    moonTexture(c,cx,cy,R);
+    c.beginPath(); c.arc(cx,cy,R,0,7); c.strokeStyle='rgba(255,255,255,.18)'; c.lineWidth=1; c.stroke();
+    txt(c,phaseName(this.d),cx,h*.83,Math.min(14,w/17),'#ffd166',null,800);
+    txt(c,Math.round(f*100)+'% гэрэлтэй',cx,h*.92,11,'#a7b2dd');
+  },
+  thumb(d){
+    const cv=document.createElement('canvas'); cv.width=cv.height=132;
+    const c=cv.getContext('2d'), f=(1-Math.cos(2*Math.PI*d/29.53))/2;
+    c.fillStyle='#080d20'; c.fillRect(0,0,132,132);
+    drawPhase(c,66,66,46,f,d<14.77,'#f4f7ff','#1a2140');
+    moonTexture(c,66,66,46);
+    txt(c,d.toFixed(0)+' дэх хоног',66,120,11,'#a7b2dd');
+    return cv.toDataURL('image/png');
+  },
+  mark(){
+    this.shots.push({d:this.d,img:this.thumb(this.d),nm:phaseName(this.d)});
+    jAdd('moon',{d:this.d.toFixed(1),nm:phaseName(this.d),pc:Math.round(this.frac()*100)+'%',img:this.thumb(this.d)});
+    this.renderShots(); beep('ok'); toast('Сарны хэлбэр тэмдэглэгдлээ','good');
+    if(this.shots.length===3&&!ST.done['moonlog']){ ST.done['moonlog']=1; addStar(3); save(); confetti(); }
+  },
+  auto(){
+    this.shots=[]; JOURNAL.moon=[];
+    for(let d=0;d<29.5;d+=2){ this.shots.push({d,img:this.thumb(d),nm:phaseName(d)});
+      JOURNAL.moon.push({d:d.toFixed(1),nm:phaseName(d),pc:Math.round((1-Math.cos(2*Math.PI*d/29.53))/2*100)+'%',img:this.thumb(d)}); }
+    this.renderShots(); renderJournal(); toast('Бүтэн мөчлөг: 15 ажиглалт','good'); beep('ok');
+    if(!ST.done['moonlog']){ ST.done['moonlog']=1; addStar(3); save(); confetti(); }
+  },
+  clear(){ this.shots=[]; JOURNAL.moon=[]; this.renderShots(); renderJournal(); },
+  renderShots(){
+    const b=$('#mn-shots');
+    if(!this.shots.length){ b.innerHTML='<div class="empty">Хараахан тэмдэглээгүй байна.</div>'; return; }
+    b.innerHTML=this.shots.map(s=>`<div class="shot"><img src="${s.img}" alt="сарны хэлбэр"><span>${s.nm}</span></div>`).join('');
+  }
+};
+
+/* 4.3 Сарны хөдөлгөөн (30 мин тутам) */
+const MSKY={
+  step_:0, guess:null, sc:null, TR:23,
+  pos(i){ const t=19+i*.5; return sunPos(12+(t-this.TR),10); },
+  xy(p,w,h){ const hor=h*.72; return [w/2+Math.sin(p.az*RAD)*Math.cos(p.alt*RAD)*w*.42, hor-Math.sin(p.alt*RAD)*hor*.9]; },
+  reset(){ this.step_=0; this.guess=null; $('#ms-msg').textContent='Сар 30 минутын дараа хаана очих вэ? Зурган дээр дарж таамагла.'; this.upd(); },
+  step(){
+    if(this.step_<8) this.step_++;
+    if(this.guess){
+      const p=this.pos(this.step_), P=this.xy(p,this.sc.w,this.sc.h);
+      const d=Math.hypot(P[0]-this.guess[0],P[1]-this.guess[1]);
+      if(d<Math.max(38,this.sc.w*.06)){
+        beep('ok'); $('#ms-msg').textContent='✅ Маш сайн! Сар яг тийшээ шилжлээ — зүүнээс баруун тийш.';
+        if(!ST.done['msky']){ ST.done['msky']=1; addStar(2); save(); toast('Таамаглал зөв! +2⭐','good'); }
+      }else{
+        beep('bad'); $('#ms-msg').textContent='❌ Сар баруун тийш, бага зэрэг дээш/доош шилжсэн. Дахин таамаглаад үз.';
+      }
+      this.guess=null;
+    }
+    this.upd();
+  },
+  upd(){
+    this.sc.draw();
+    const t=19+this.step_*.5, p=this.pos(this.step_);
+    $('#ms-t').textContent=hhmm(t);
+    $('#ms-a').textContent=p.alt.toFixed(0)+'° (~'+Math.round(p.alt/10)+' далдуур)';
+  },
+  draw(c,w,h){
+    const hor=h*.72;
+    const g=c.createLinearGradient(0,0,0,hor); g.addColorStop(0,'#050818'); g.addColorStop(1,'#16204d');
+    c.fillStyle=g; c.fillRect(0,0,w,hor);
+    for(let i=0;i<50;i++){ disc(c,((i*137.5)%100)/100*w,((i*57.3)%100)/100*hor,i%6?1:1.6,'rgba(255,255,255,.45)'); }
+    c.fillStyle='#0b1020'; c.fillRect(0,hor,w,h-hor);
+    /* хөдөлгөөнгүй тэмдэг: шон */
+    c.fillStyle='#3b4467'; c.fillRect(w*.5-3,hor-h*.22,6,h*.22);
+    c.beginPath(); c.moveTo(w*.5-16,hor-h*.22); c.lineTo(w*.5+16,hor-h*.22); c.lineTo(w*.5,hor-h*.29); c.closePath();
+    c.fillStyle='#4a5580'; c.fill();
+    txt(c,'хөдөлгөөнгүй тэмдэг (шон)',w*.5,hor+16,10,'#6f7cab');
+    txt(c,'ЗҮҮН',14,hor-8,11,'#8e9ac8','left'); txt(c,'БАРУУН',w-14,hor-8,11,'#8e9ac8','right');
+    /* өмнөх байрлалууд */
+    for(let i=0;i<=this.step_;i++){
+      const P=this.xy(this.pos(i),w,h);
+      if(i<this.step_){ disc(c,P[0],P[1],5,'rgba(219,231,255,.28)'); txt(c,hhmm(19+i*.5),P[0],P[1]-14,9,'rgba(219,231,255,.45)'); }
+    }
+    /* сар */
+    const P=this.xy(this.pos(this.step_),w,h), R=Math.min(w,h)*.055;
+    glow(c,P[0],P[1],R*3,'rgba(220,235,255,.22)','rgba(220,235,255,0)');
+    drawPhase(c,P[0],P[1],R,.78,true,'#f4f7ff','#1a2140');
+    moonTexture(c,P[0],P[1],R);
+    txt(c,hhmm(19+this.step_*.5),P[0],P[1]-R-12,11,'#ffd166');
+    /* таамаг */
+    if(this.guess){
+      c.beginPath(); c.arc(this.guess[0],this.guess[1],14,0,7);
+      c.strokeStyle='#a78bfa'; c.lineWidth=2; c.setLineDash([4,4]); c.stroke(); c.setLineDash([]);
+      txt(c,'таамаг',this.guess[0],this.guess[1]+26,10,'#a78bfa');
+    }
+    if(this.step_>=8) txt(c,'4 цагийн дараа: сар мэдэгдэхүйц баруун тийш шилжив',w/2,20,11,'#ffd166');
+  }
+};
+INITS.push(()=>{
+  BALL.sc=new Scene('#cv-ball',(c,w,h)=>BALL.draw(c,w,h));
+  MOON.orb=new Scene('#cv-orb',(c,w,h)=>MOON.drawOrb(c,w,h));
+  MOON.ph =new Scene('#cv-phase',(c,w,h)=>MOON.drawPh(c,w,h));
+  MSKY.sc =new Scene('#cv-msky',(c,w,h)=>MSKY.draw(c,w,h));
+  MOON.info(); MOON.renderShots();
+  MSKY.sc.cvs.addEventListener('pointerdown',e=>{
+    const r=MSKY.sc.cvs.getBoundingClientRect();
+    MSKY.guess=[e.clientX-r.left,e.clientY-r.top];
+    $('#ms-msg').textContent='Таамаглал тавигдлаа. Одоо «⏭ 30 минут өнгөрөх» товчийг дар.';
+    MSKY.sc.draw();
+  });
+});
+/* =========================================================================
+   МОДУЛЬ 5 — ОДОД
+   ========================================================================= */
+/* [RA(цаг), Dec(°), гэрэлтэлт, нэр] */
+const UMA=[[11.062,61.75,1.8,'Дүбэ'],[11.031,56.38,2.4,'Мерак'],[11.897,53.69,2.4,'Фекда'],
+  [12.257,57.03,3.3,'Мегрез'],[12.900,55.96,1.8,'Алиот'],[13.399,54.93,2.2,'Мицар'],[13.792,49.31,1.9,'Алкайд']];
+const UMA_L=[[0,1],[1,2],[2,3],[3,0],[3,4],[4,5],[5,6]];
+const UMI=[[2.530,89.26,2.0,'Алтан гадас'],[17.537,86.59,4.4,''],[16.766,82.04,4.2,''],[15.734,77.79,4.3,''],
+  [16.291,75.75,5.0,''],[15.345,71.83,3.0,''],[14.845,74.16,2.1,'Кохаб']];
+const UMI_L=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]];
+const CAS=[[0.153,59.15,2.3,''],[0.675,56.54,2.2,''],[0.945,60.72,2.5,''],[1.430,60.24,2.7,''],[1.907,63.67,3.4,'']];
+const CAS_L=[[0,1],[1,2],[2,3],[3,4]];
+const BG=(()=>{ const a=[],rnd=(s)=>{ let x=Math.sin(s)*10000; return x-Math.floor(x); };
+  /* талбайн жигд нягтралтай байлгахын тулд туйлаас хол зайг √-аар тараана */
+  for(let i=0;i<300;i++){
+    const r=95*Math.sqrt(rnd(i*7.7));
+    a.push([rnd(i*3.1)*24, 90-r, 2.4+rnd(i*5.3)*3.2]);
+  }
+  return a; })();
+
+const STAR={
+  h:21, mo:7, sc:null, run:false, showN:false, showL:false, gameOn:false, shots:[], hintOn:false,
+  set(){ this.h=+$('#st-h').value; this.sc.draw(); $('#st-t').textContent=hhmm(this.h); },
+  month(m){ this.mo=m; $$('[data-mo]').forEach(b=>b.classList.toggle('on',+b.dataset.mo===m)); this.sc.draw(); },
+  names(){ this.showN=!this.showN; $('#st-nm').classList.toggle('on',this.showN); this.sc.draw(); },
+  lines(){ this.showL=!this.showL; $('#st-ln').classList.toggle('on',this.showL); this.sc.draw(); },
+  hint(){ this.hintOn=!this.hintOn; this.sc.draw(); toast(this.hintOn?'Заагч шугам гарлаа: хоёр одыг холбож 5 дахин сунга':'Сануулга нуулаа'); },
+  game(){ this.gameOn=true; $('#st-msg').textContent='Алтан гадас гэж бодсон одон дээрээ дар!'; this.sc.draw(); toast('Долоон бурхныг олоод, заагч хоёр одоор шугам татаж бод'); },
+  play(){
+    this.run=!this.run; $('#st-play').textContent=this.run?'⏸ Зогсоох':'▶ Цагийг гүйлгэх';
+    if(this.run) this.sc.play(dt=>{ this.h+=dt*.8; if(this.h>30) this.h=18; $('#st-h').value=this.h; $('#st-t').textContent=hhmm(this.h); });
+    else this.sc.stop();
+  },
+  day(){ let acc=0; for(let m=0;m<this.mo-1;m++) acc+=MON[m]; return acc+15; },
+  lst(){ return (this.h+12+(this.day()-80)*.0657)%24; },
+  geom(w,h){
+    const hy=h*.86, ppd=hy/95, py=hy-LAT*ppd;
+    return {hy,ppd,px:w*.5,py};
+  },
+  proj(s,g){
+    const th=((this.lst()-s[0])*15)*RAD, r=(90-s[1])*g.ppd;
+    return [g.px-Math.sin(th)*r, g.py-Math.cos(th)*r];
+  },
+  mark(){
+    const cv=document.createElement('canvas'); cv.width=176; cv.height=110;
+    cv.getContext('2d').drawImage(this.sc.cvs,0,0,176,110);
+    const img=cv.toDataURL('image/png');
+    this.shots.push({t:hhmm(this.h),img});
+    jAdd('stars',{t:hhmm(this.h),mo:this.mo+'-р сар',img});
+    $('#st-cnt').textContent=this.shots.length;
+    this.render(); beep('ok'); toast('Тэнгэрийн зураг тэмдэглэгдлээ','good');
+    if(this.shots.length===3&&!ST.done['starlog']){ ST.done['starlog']=1; addStar(3); save(); confetti(); toast('3 ажиглалт: одод хаашаа шилжив? +3⭐','good'); }
+  },
+  render(){
+    const b=$('#st-shots');
+    if(!this.shots.length){ b.innerHTML='<div class="empty">Хараахан тэмдэглээгүй байна.</div>'; return; }
+    b.innerHTML=this.shots.map(s=>`<div class="shot"><img src="${s.img}" alt="тэнгэрийн зураг"><span>${s.t}</span></div>`).join('');
+  },
+  hit(x,y){
+    const g=this.geom(this.sc.w,this.sc.h);
+    let best=null,bd=1e9;
+    [[UMI,'umi'],[UMA,'uma'],[CAS,'cas']].forEach(([arr,k])=>arr.forEach((s,i)=>{
+      const P=this.proj(s,g), d=Math.hypot(P[0]-x,P[1]-y);
+      if(d<bd){ bd=d; best={k,i,s}; }
+    }));
+    if(bd>28) return;
+    if(best.k==='umi'&&best.i===0){
+      beep('ok'); $('#st-msg').textContent='✅ Зөв! Энэ бол Алтан гадас — хойд зүг.';
+      if(!ST.done['polaris']){ ST.done['polaris']=1; addStar(4); save(); confetti(); toast('Алтан гадсыг оллоо! +4⭐','good'); }
+      this.gameOn=false; this.showN=true; $('#st-nm').classList.add('on');
+    }else{
+      beep('bad'); $('#st-msg').textContent='❌ Энэ биш. Долоон бурхны хутганы ирмэг дэх 2 одыг холбож, 5 дахин сунгаж үз (💡 Сануулга).';
+    }
+    this.sc.draw();
+  },
+  draw(c,w,h){
+    const g=this.geom(w,h), hy=g.hy;
+    const sk=c.createLinearGradient(0,0,0,hy);
+    sk.addColorStop(0,'#03040e'); sk.addColorStop(1,'#0b1330');
+    c.fillStyle=sk; c.fillRect(0,0,w,h);
+    const tw=(performance.now()/700);
+    c.save(); c.beginPath(); c.rect(0,0,w,hy); c.clip();
+    /* дэвсгэр одод */
+    BG.forEach((s,i)=>{
+      const P=this.proj(s,g);
+      if(P[1]>hy||P[1]<-20||P[0]<-20||P[0]>w+20) return;
+      const a=.35+.3*Math.sin(tw+i);
+      disc(c,P[0],P[1],Math.max(.7,3.4-s[2]),'rgba(255,255,255,'+a.toFixed(2)+')');
+    });
+    /* ордны шугам */
+    const link=(arr,L,col)=>{
+      c.save(); c.strokeStyle=col; c.lineWidth=1.6; c.setLineDash([]);
+      L.forEach(([a,b])=>{ const A=this.proj(arr[a],g),B=this.proj(arr[b],g);
+        c.beginPath(); c.moveTo(A[0],A[1]); c.lineTo(B[0],B[1]); c.stroke(); });
+      c.restore();
+    };
+    link(UMA,UMA_L,'rgba(255,209,102,.55)');
+    link(UMI,UMI_L,'rgba(159,216,255,.45)');
+    if(this.showL) link(CAS,CAS_L,'rgba(244,114,182,.45)');
+    /* заагч шугам */
+    if(this.hintOn||this.showL){
+      const M=this.proj(UMA[1],g), D=this.proj(UMA[0],g);
+      const ex=M[0]+(D[0]-M[0])*6.2, ey=M[1]+(D[1]-M[1])*6.2;
+      line(c,M[0],M[1],ex,ey,'rgba(52,211,153,.75)',2,[7,6]);
+      txt(c,'5 дахин сунга →',(M[0]+ex)/2,(M[1]+ey)/2-12,10,'#34d399');
+    }
+    /* тод одод */
+    const star=(s,col,big)=>{
+      const P=this.proj(s,g);
+      if(P[1]>hy) return P;
+      const r=Math.max(1.4,(4.2-s[2]*.55))*(big?1.25:1);
+      glow(c,P[0],P[1],r*4,'rgba(200,225,255,.30)','rgba(200,225,255,0)');
+      disc(c,P[0],P[1],r,col);
+      return P;
+    };
+    UMA.forEach(s=>star(s,'#fff8e6'));
+    CAS.forEach(s=>star(s,'#ffe9f5'));
+    UMI.forEach((s,i)=>{
+      const P=star(s,i===0?'#ffe08a':'#e8f1ff',i===0);
+      if(i===0){
+        c.save(); c.strokeStyle='rgba(255,224,138,.5)'; c.lineWidth=1;
+        c.beginPath(); c.arc(P[0],P[1],13+Math.sin(tw)*1.5,0,7); c.stroke(); c.restore();
+      }
+    });
+    /* нэрс */
+    if(this.showN){
+      const P=this.proj(UMI[0],g); txt(c,'Алтан гадас',P[0],P[1]-20,11,'#ffd166');
+      const D=this.proj(UMA[0],g); txt(c,'Дүбэ',D[0],D[1]-14,10,'#cbd5f5');
+      const M=this.proj(UMA[1],g); txt(c,'Мерак',M[0],M[1]+16,10,'#cbd5f5');
+      const A=this.proj(UMA[4],g); txt(c,'Долоон бурхан',A[0],A[1]-18,12,'#ffd166');
+      const K=this.proj(UMI[6],g); txt(c,'Алтан мөнгөн шаргал',K[0],K[1]+18,10,'#9fd8ff');
+      if(this.showL){ const S=this.proj(CAS[2],g); txt(c,'Тэнгэрийн W',S[0],S[1]-14,10,'#f9a8d4'); }
+    }
+    /* эргэлтийн зам */
+    if(this.showL){
+      const P=this.proj(UMI[0],g);
+      [28,41,60].forEach(r=>{ c.save(); c.beginPath(); c.arc(g.px,g.py,r*g.ppd,0,7);
+        c.strokeStyle='rgba(255,255,255,.09)'; c.setLineDash([3,7]); c.stroke(); c.restore(); });
+    }
+    c.restore();
+    /* газар */
+    c.fillStyle='#05070f'; c.fillRect(0,hy,w,h-hy);
+    c.beginPath(); c.moveTo(0,hy);
+    for(let x=0;x<=w;x+=w/10) c.lineTo(x,hy-10-9*Math.sin(x*.011)-6*Math.cos(x*.023));
+    c.lineTo(w,hy); c.closePath(); c.fillStyle='#070b18'; c.fill();
+    const gx=w*.18, gy2=hy-4;
+    c.beginPath(); c.moveTo(gx-22,gy2); c.lineTo(gx-17,gy2-15); c.lineTo(gx+17,gy2-15); c.lineTo(gx+22,gy2); c.closePath();
+    c.fillStyle='#101833'; c.fill();
+    c.beginPath(); c.moveTo(gx-20,gy2-15); c.lineTo(gx,gy2-26); c.lineTo(gx+20,gy2-15); c.closePath(); c.fill();
+    txt(c,'ХОЙД',w*.5,h-11,12,'#ffd166',null,800);
+    txt(c,'← баруун',w*.06,h-11,10,'#6f7cab','left');
+    txt(c,'зүүн →',w*.94,h-11,10,'#6f7cab','right');
+    /* толгой */
+    rr(c,w-138,10,128,26,9); c.fillStyle='rgba(5,8,24,.6)'; c.fill();
+    txt(c,'🕐 '+hhmm(this.h)+' · '+this.mo+'-р сар',w-74,23,11,'#cbd5f5');
+    if(this.gameOn) txt(c,'🎯 Алтан гадсыг дар',w/2,h-32,12,'#a78bfa');
+  }
+};
+
+/* 5.2 Одод өдөр яагаад харагдахгүй вэ */
+const DAYS={
+  b:0, blocked:false, sc:null,
+  set(){ this.b=+$('#dy-b').value; this.blocked=false; this.upd(); },
+  block(){ this.blocked=!this.blocked; this.upd();
+    if(this.blocked&&this.b>60&&!ST.done['dayStars']){ ST.done['dayStars']=1; addStar(3); save(); confetti(); toast('Нээлт! Одод өдөр ч тэнгэрт байдаг +3⭐','good'); } },
+  upd(){
+    this.sc.draw();
+    const m=$('#dy-msg');
+    if(this.blocked) m.textContent='🌑 Нарны гэрлийг халхлахад одод дахин харагдлаа! Тэд хаана ч яваагүй — зүгээр л нарны гэрэлд дарагдаж байсан юм.';
+    else if(this.b>60) m.textContent='☀️ Өдөр боллоо: одод харагдахаа больсон. Гэхдээ тэд тэнгэрт байсаар л байна. «🌑 Нарны гэрлийг халхлах» товчийг дар!';
+    else if(this.b>25) m.textContent='🌆 Үдшийн бүрий: хамгийн тод одод сая харагдаж эхэлж байна.';
+    else m.textContent='🌙 Шөнө: олон од тод харагдаж байна.';
+  },
+  draw(c,w,h){
+    const b=this.blocked?Math.min(this.b,14):this.b, t=b/100;
+    const g=c.createLinearGradient(0,0,0,h*.8);
+    g.addColorStop(0,mix('#04060f','#2f7fc4',t)); g.addColorStop(1,mix('#101a3d','#bfe3ff',t));
+    c.fillStyle=g; c.fillRect(0,0,w,h);
+    const sa=clamp(1-this.b/45,0,1), a=this.blocked?1:sa;
+    /* одод */
+    for(let i=0;i<70;i++){
+      const x=((i*137.5)%100)/100*w, y=((i*49.7)%100)/100*h*.78;
+      const r=i%7===0?2.2:1.2;
+      disc(c,x,y,r,'rgba(255,255,255,'+(a*(.5+.4*Math.sin(i))).toFixed(2)+')');
+    }
+    /* нар */
+    if(this.b>15){
+      const sx=w*.74, sy=h*.26;
+      if(!this.blocked){
+        glow(c,sx,sy,w*.3,'rgba(255,235,160,'+(this.b/100*.85)+')','rgba(255,235,160,0)');
+        disc(c,sx,sy,26,'#fff6cf');
+      }else{
+        glow(c,sx,sy,52,'rgba(255,240,190,.65)','rgba(255,240,190,0)');
+        disc(c,sx,sy,26,'#05070f');
+        c.beginPath(); c.arc(sx,sy,27,0,7); c.strokeStyle='rgba(255,255,255,.8)'; c.lineWidth=2; c.stroke();
+        txt(c,'нар халхлагдсан',sx,sy+44,10,'#e9edff');
+      }
+    }
+    c.fillStyle='#060a16'; c.fillRect(0,h*.86,w,h*.14);
+    txt(c,this.blocked?'Одод: ХАРАГДАЖ БАЙНА ✅':(sa>.3?'Одод: харагдаж байна':'Одод: харагдахгүй ❌'),
+      w*.5,h*.93,12,this.blocked||sa>.3?'#34d399':'#fb7185',null,800);
+  }
+};
+INITS.push(()=>{
+  STAR.sc=new Scene('#cv-stars',(c,w,h)=>STAR.draw(c,w,h));
+  DAYS.sc=new Scene('#cv-day',(c,w,h)=>DAYS.draw(c,w,h));
+  STAR.render();
+  STAR.sc.cvs.addEventListener('pointerdown',e=>{
+    const r=STAR.sc.cvs.getBoundingClientRect();
+    STAR.hit(e.clientX-r.left,e.clientY-r.top);
+  });
+});
+/* =========================================================================
+   МОДУЛЬ 6 — АЖИГЛАЛТЫН ДЭВТЭР, ШАЛГАЛТ
+   ========================================================================= */
+function drawJournal(){
+  const b=$('#j-body'); if(!b) return;
+  const nm=($('#j-name')&&$('#j-name').value)||'.....................';
+  const cl=($('#j-cls')&&$('#j-cls').value)||'.....................';
+  const d=new Date(), ds=d.getFullYear()+' оны '+(d.getMonth()+1)+'-р сарын '+d.getDate();
+  let s=`<p style="margin-bottom:12px"><b>Ажиглагч:</b> ${nm} &nbsp;·&nbsp; <b>Анги:</b> ${cl} &nbsp;·&nbsp; <b>Огноо:</b> ${ds}</p>`;
+  const none=!JOURNAL.shadow.length&&!JOURNAL.sky.length&&!JOURNAL.moon.length&&!JOURNAL.stars.length;
+  if(none) s+='<div class="empty">Одоогоор ажиглалт алга. Хичээлийн симуляц дээр «📓 Тэмдэглэх» товчийг дар.</div>';
+
+  if(JOURNAL.shadow.length){
+    s+='<h4 style="margin:14px 0 6px">🌞 Сүүдрийн ажиглалт</h4><div class="tblw"><table><thead><tr><th>№</th><th>Улирал</th><th>Цаг</th><th>Нарны өндөр</th><th>Сүүдрийн урт</th><th>Чиглэл</th></tr></thead><tbody>';
+    JOURNAL.shadow.forEach((r,i)=>{ s+=`<tr><td>${i+1}</td><td>${r.ssn}</td><td class="mono">${r.t}</td><td class="mono">${r.alt}</td><td class="mono">${r.len}</td><td>${r.dir}</td></tr>`; });
+    s+='</tbody></table></div><p style="font-size:.88em">✍️ Дүгнэлт: Нарны байрлал өөрчлөгдөхөд сүүдрийн ...................... ба ...................... өөрчлөгдөв.</p>';
+  }
+  if(JOURNAL.sky.length){
+    s+='<h4 style="margin:14px 0 6px">🌍 Өдөр шөнийн ажиглалт</h4><div class="tblw"><table><thead><tr><th>№</th><th>Цаг</th><th>Үе</th><th>Байдал</th></tr></thead><tbody>';
+    JOURNAL.sky.forEach((r,i)=>{ s+=`<tr><td>${i+1}</td><td class="mono">${r.t}</td><td>${r.part}</td><td>${r.ub}</td></tr>`; });
+    s+='</tbody></table></div>';
+  }
+  if(JOURNAL.moon.length){
+    s+='<h4 style="margin:14px 0 6px">🌙 Сарны хэлбэрийн ажиглалт (2 хоногийн зайтай)</h4><div class="shots">';
+    JOURNAL.moon.forEach(r=>{ s+=`<div class="shot"><img src="${r.img}" alt="сар"><span>${r.d} дэх хоног<br>${r.pc}</span></div>`; });
+    s+='</div><p style="font-size:.88em">✍️ Дүгнэлт: Сарны хэлбэр ...................... хоногийн мөчлөгөөр давтагдав.</p>';
+  }
+  if(JOURNAL.stars.length){
+    s+='<h4 style="margin:14px 0 6px">⭐ Оддын ажиглалт</h4><div class="shots">';
+    JOURNAL.stars.forEach(r=>{ s+=`<div class="shot"><img src="${r.img}" alt="тэнгэр"><span>${r.t}<br>${r.mo}</span></div>`; });
+    s+='</div><p style="font-size:.88em">✍️ Дүгнэлт: Одод Алтан гадсыг тойрон ...................... зүгээс ...................... зүг рүү шилжив.</p>';
+  }
+  b.innerHTML=s;
+  const hd=$('#j-head'); if(hd) hd.textContent='📋 Ажиглалтын хуудас — '+ds;
+}
+function clearJournal(){
+  if(!confirm('Бүх ажиглалтыг устгах уу?')) return;
+  JOURNAL.shadow=[]; JOURNAL.sky=[]; JOURNAL.moon=[]; JOURNAL.stars=[];
+  if(typeof MOON!=='undefined'){ MOON.shots=[]; MOON.renderShots(); }
+  if(typeof STAR!=='undefined'){ STAR.shots=[]; STAR.render(); $('#st-cnt').textContent='0'; }
+  if(typeof SUN!=='undefined'){ SUN.recs=[]; SUN.tbl(); SUN.sc.draw(); }
+  drawJournal(); toast('Дэвтэр цэвэрлэгдлээ');
+}
+function quizScore(){
+  const qs=$$('.q').filter(q=>q.dataset.q.indexOf('qz')===0);
+  const ok=qs.filter(q=>ST.done[q.dataset.q]).length;
+  const ans=qs.filter(q=>q.dataset.locked).length;
+  $('#qz-info').textContent='Хариулсан: '+ans+' / '+qs.length;
+  const pc=Math.round(ok/qs.length*100);
+  const msg = pc>=90?'🏆 Гайхалтай! Чи жинхэнэ одон орон судлаач боллоо!'
+    : pc>=70?'🌟 Сайн байна! Цөөн хэдэн сэдвийг дахин үзээрэй.'
+    : pc>=50?'👍 Дажгүй. Алдсан асуултынхаа тайлбарыг уншаад, холбогдох симуляцыг дахин ажиллуулаарай.'
+    : '💪 Санаа зоволтгүй. Хичээлээ эхнээс нь дахин үзээд, туршилт бүрийг өөрөө хийж үзээрэй.';
+  $('#qz-res').innerHTML=`<div class="concl"><b>Дүн: ${ok} / ${qs.length} зөв (${pc}%)</b><p>${msg}</p>
+    <div class="prog" style="margin-top:8px"><i style="width:${pc}%"></i></div></div>`;
+  if(pc>=90) confetti();
+  beep(pc>=70?'ok':'bad');
+}
+function onTab(t){
+  if(t==='journal') drawJournal();
+  if(t==='quiz'){
+    const qs=$$('.q').filter(q=>q.dataset.q.indexOf('qz')===0);
+    $('#qz-info').textContent='Хариулсан: '+qs.filter(q=>q.dataset.locked).length+' / '+qs.length;
+  }
+}
+/*@MODULES*/
+
+/* =========================================================================
+   ЭХЛҮҮЛЭХ
+   ========================================================================= */
+function boot(){
+  load();
+  document.documentElement.style.setProperty('--fs',ST.fs);
+  $('#stars').textContent=ST.stars;
+  if($('#stars2')) $('#stars2').textContent=ST.stars;
+  $('#btn-snd').textContent=ST.sound?'🔊':'🔇';
+  buildNav();
+  initQuestions();
+  /* хуудсыг гүйлгэхэд гулсуурын утга санамсаргүй өөрчлөгдөхөөс сэргийлэх */
+  $$('input[type=range]').forEach(i=>i.addEventListener('wheel',e=>e.preventDefault(),{passive:false}));
+  if(typeof initModules==='function') initModules();
+  setTab('home');
+  updateProgress();
+  renderJournal();
+}
+window.addEventListener('DOMContentLoaded',boot);
+</script>
+</body>
+</html>
